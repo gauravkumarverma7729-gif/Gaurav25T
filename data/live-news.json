@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T18:38:12.703Z",
+  "updatedAt": "2026-12-31T20:30:57.580Z",
   "source": "Gaurav25T Auto-Updater (ET Markets & Mint RSS)",
   "items": [
     {
@@ -219,6 +219,42 @@
       "url": "https://economictimes.indiatimes.com/markets/stocks/news/top-fmcg-stocks-to-buy-for-2027-itc-hul-godrej-consumer-among-analysts-picks/slideshow/137189770.cms"
     },
     {
+      "id": "live-RG9sbGFyIHBv",
+      "category": "FII Flows",
+      "date": "01 Jan 2027, 01:23 am IST",
+      "investor": "Mint Markets Wire",
+      "action": "LIVE",
+      "amount": "Live Market News",
+      "titleEn": "Dollar posts best year in a decade",
+      "titleHi": "Dollar posts best year in a decade",
+      "summaryEn": "GLOBAL-FOREX/ (UPDATE 1):FOREX-Dollar posts best year in a decade",
+      "summaryHi": "GLOBAL-FOREX/ (UPDATE 1):FOREX-Dollar posts best year in a decade",
+      "where": "Indian Equities & Institutional Markets",
+      "when": "Fri, 01 Jan 2027 01:23:47 +0530",
+      "whyEn": "Live syndicated headline from Mint Markets.",
+      "whyHi": "Mint Markets से प्राप्त ताज़ा मार्केट न्यूज़।",
+      "stocksMentioned": [],
+      "url": "https://www.livemint.com/market/dollar-posts-best-year-in-a-decade-11798746827923.html"
+    },
+    {
+      "id": "live-RmVkIHJhdGUg",
+      "category": "FII Flows",
+      "date": "01 Jan 2027, 12:32 am IST",
+      "investor": "Mint Markets Wire",
+      "action": "LIVE",
+      "amount": "Live Market News",
+      "titleEn": "Fed rate hike fears drag gold towards worst annual loss since 2013",
+      "titleHi": "Fed rate hike fears drag gold towards worst annual loss since 2013",
+      "summaryEn": "GLOBAL-PRECIOUS:Fed rate hike fears drag gold towards worst annual loss since 2013",
+      "summaryHi": "GLOBAL-PRECIOUS:Fed rate hike fears drag gold towards worst annual loss since 2013",
+      "where": "Indian Equities & Institutional Markets",
+      "when": "Fri, 01 Jan 2027 00:32:02 +0530",
+      "whyEn": "Live syndicated headline from Mint Markets.",
+      "whyHi": "Mint Markets से प्राप्त ताज़ा मार्केट न्यूज़।",
+      "stocksMentioned": [],
+      "url": "https://www.livemint.com/market/fed-rate-hike-fears-drag-gold-towards-worst-annual-loss-since-2013-11798743723087.html"
+    },
+    {
       "id": "live-UHJpdmF0ZSBD",
       "category": "FII Flows",
       "date": "01 Jan 2027, 12:02 am IST",
@@ -235,42 +271,6 @@
       "whyHi": "Mint Markets से प्राप्त ताज़ा मार्केट न्यूज़।",
       "stocksMentioned": [],
       "url": "https://www.livemint.com/market/private-credit-finds-opportunity-in-ai-boom-that-rattled-it-11798741950287.html"
-    },
-    {
-      "id": "live-RnJvbSBkZWZl",
-      "category": "FII Flows",
-      "date": "31 Dec 2026, 08:25 pm IST",
-      "investor": "Mint Markets Wire",
-      "action": "LIVE",
-      "amount": "Live Market News",
-      "titleEn": "From defensive play to wealth creators: How pharma stocks stole the show in India's equity market in 2026",
-      "titleHi": "From defensive play to wealth creators: How pharma stocks stole the show in India's equity market in 2026",
-      "summaryEn": "Indian pharmaceutical stocks surged in 2026, with the Nifty Pharma index gaining 38.5% to lead sectoral indices and outperform global healthcare benchmarks. Strong domestic demand, improving earnings, US generics, weight...",
-      "summaryHi": "Indian pharmaceutical stocks surged in 2026, with the Nifty Pharma index gaining 38.5% to lead sectoral indices and outperform global healthcare benchmarks. Strong domestic demand, improving earnings, US generics, weight...",
-      "where": "Indian Equities & Institutional Markets",
-      "when": "Thu, 31 Dec 2026 20:25:00 +0530",
-      "whyEn": "Live syndicated headline from Mint Markets.",
-      "whyHi": "Mint Markets से प्राप्त ताज़ा मार्केट न्यूज़।",
-      "stocksMentioned": [],
-      "url": "https://www.livemint.com/market/stock-market-news/from-defensive-play-to-wealth-creators-how-pharma-stocks-stole-the-show-in-indias-equity-market-in-2026-11798727565059.html"
-    },
-    {
-      "id": "live-Q3J5cHRvIGhh",
-      "category": "FII Flows",
-      "date": "31 Dec 2026, 07:31 pm IST",
-      "investor": "Mint Markets Wire",
-      "action": "LIVE",
-      "amount": "Live Market News",
-      "titleEn": "Crypto hacks got 80% smaller in 2026 — but Binance heist pushed losses to a record $9 billion",
-      "titleHi": "Crypto hacks got 80% smaller in 2026 — but Binance heist pushed losses to a record $9 billion",
-      "summaryEn": "Crypto hacks caused a record $9.06 billion in losses in 2026, more than tripling from 2025, as the $6.3 billion Binance heist drove up thefts.",
-      "summaryHi": "Crypto hacks caused a record $9.06 billion in losses in 2026, more than tripling from 2025, as the $6.3 billion Binance heist drove up thefts.",
-      "where": "Indian Equities & Institutional Markets",
-      "when": "Thu, 31 Dec 2026 19:31:45 +0530",
-      "whyEn": "Live syndicated headline from Mint Markets.",
-      "whyHi": "Mint Markets से प्राप्त ताज़ा मार्केट न्यूज़।",
-      "stocksMentioned": [],
-      "url": "https://www.livemint.com/market/cryptocurrency/crypto-hacks-got-80-per-cent-smaller-in-2026-but-binance-heist-pushed-losses-to-a-record-9-billion-11798723931833.html"
     }
   ]
 }
