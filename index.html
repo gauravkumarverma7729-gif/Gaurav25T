@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaurav25T — Indian Institutional Investment News, FII Buy/Sell Radar &amp; Money Flow Tracker</title>
+  <meta name="description" content="Gaurav25T tracks which FIIs, Mutual Funds, Indian Banks, and DIIs are buying or selling which Indian stocks, when, and how much money they invest or withdraw." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0b0f17;
+      --content: #111827;
+      --card: #151c2c;
+      --border: #243044;
+      --card-border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --chart-1: #3b82f6;
+      --chart-2: #10b981;
+    }
+    html.light {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --link: #1d4ed8;
+      --success: #16a34a;
+      --error: #dc2626;
+      --warning: #d97706;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app" class="min-w-0 min-h-screen flex flex-col">
+    <!-- Top Market Ticker / Status Bar -->
+    <div class="border-b border-[var(--border)] bg-[var(--content)]">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-4 overflow-x-auto no-scrollbar whitespace-nowrap">
+          <span class="font-semibold text-[var(--foreground)]">NIFTY 50 <span class="tabular-nums text-[var(--success)] ml-1">24,862.40 (+0.74%)</span></span>
+          <span class="text-[var(--muted-foreground)]">|</span>
+          <span class="font-semibold text-[var(--foreground)]">SENSEX <span class="tabular-nums text-[var(--success)] ml-1">81,914.15 (+0.68%)</span></span>
+          <span class="text-[var(--muted-foreground)]">|</span>
+          <span class="font-medium text-[var(--muted-foreground)]">BANK NIFTY <span class="tabular-nums text-[var(--error)] ml-1">52,410.80 (-0.21%)</span></span>
+          <span class="text-[var(--muted-foreground)] hidden sm:inline">|</span>
+          <span class="text-[var(--muted-foreground)] hidden sm:inline">USD/INR <span class="tabular-nums text-[var(--foreground)] ml-1">84.92</span></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] text-xs" id="dataset-badge">Live RSS + Institutional Feed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Masthead & Navigation -->
+    <header class="border-b border-[var(--border)] bg-[var(--card)] sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6">
+        <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] leading-tight" id="brand-title">Gaurav25T</h1>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5" id="brand-subtitle">India FII Buy/Sell Radar, Mutual Fund, Bank &amp; Institutional News Tracker</p>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="relative hidden sm:block">
+              <input id="global-search" type="search" placeholder="Search stock, FII, MF, bank..." class="w-56 md:w-64 px-3 py-1.5 text-xs rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <button id="theme-toggle" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--content)]">Light</button>
+            <div class="inline-flex rounded-md border border-[var(--border)] bg-[var(--background)] p-0.5" role="group" aria-label="Language toggle">
+              <button id="lang-en" type="button" class="px-2.5 py-1 text-xs font-medium rounded transition-colors">EN</button>
+              <button id="lang-hi" type="button" class="px-2.5 py-1 text-xs font-medium rounded transition-colors">हिंदी / Hinglish</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Search -->
+        <div class="pb-3 sm:hidden">
+          <input id="mobile-search" type="search" placeholder="Search stock, FII, MF, bank..." class="w-full px-3 py-2 text-xs rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar -mb-px" aria-label="Primary sections">
+          <button type="button" data-tab="overview" class="tab-btn px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap transition-colors" id="tab-overview">Overview &amp; News</button>
+          <button type="button" data-tab="fii" class="tab-btn px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap transition-colors" id="tab-fii">FII Buy / Sell Radar</button>
+          <button type="button" data-tab="flows" class="tab-btn px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap transition-colors" id="tab-flows">FII &amp; DII Flows</button>
+          <button type="button" data-tab="stocks" class="tab-btn px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap transition-colors" id="tab-stocks">Stock &amp; MF Deals</button>
+          <button type="button" data-tab="investors" class="tab-btn px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap transition-colors" id="tab-investors">Investors Directory</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6 flex-1">
+      <!-- KPI Summary Strip -->
+      <section aria-label="Institutional flow summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="kpi-grid"></section>
+
+      <!-- TAB 1: Overview & News -->
+      <section id="panel-overview" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: News Wire -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+              <h2 class="text-base sm:text-lg font-semibold text-[var(--foreground)]" id="heading-news">Institutional Market Wire</h2>
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full" id="news-category-pills"></div>
+            </div>
+            <div id="news-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Right: Flow Chart + Sector Heatmap -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]" id="heading-daily-flow">FII vs DII Net Flow (Last 10 Sessions)</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]" id="sub-daily-flow">Inflow (Buy) vs Outflow (Sell) in ₹ Crore</p>
+                </div>
+                <button type="button" id="goto-flows-btn" class="text-xs font-medium text-[var(--link)] hover:underline shrink-0">Full Ledger →</button>
+              </div>
+              <div id="mini-flow-chart" class="w-full overflow-x-auto"></div>
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block bg-[var(--chart-1)]"></span> <span id="legend-fii">FII Net</span></span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block bg-[var(--chart-2)]"></span> <span id="legend-dii">DII / MF / Bank Net</span></span>
+              </div>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]" id="heading-sectors">Where Money Is Moving (Sectors)</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]" id="sub-sectors">30-Day Combined FII + MF + Bank Net Activity</p>
+                </div>
+              </div>
+              <div id="sector-bars" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FII Quick Radar Banner inside Overview -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-[var(--foreground)]" id="heading-fii-spotlight">Which FIIs Are Buying &amp; Selling Which Stocks</h2>
+              <p class="text-xs text-[var(--muted-foreground)]" id="sub-fii-spotlight">Quick view of major Foreign Institutional Investors in India right now</p>
+            </div>
+            <button type="button" id="goto-fii-btn" class="text-xs font-medium text-[var(--link)] hover:underline">Open Full FII Radar →</button>
+          </div>
+          <div id="overview-fii-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Recent High-Value Deals Preview -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-[var(--foreground)]" id="heading-recent-deals">Latest Stock-Level Moves (Bulk, Block &amp; MF Shifts)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]" id="sub-recent-deals">Click any row to inspect investor details, timing, and rationale</p>
+            </div>
+            <button type="button" id="goto-stocks-btn" class="text-xs font-medium text-[var(--link)] hover:underline">View All Deals →</button>
+          </div>
+          <div id="overview-deals-table" class="overflow-x-auto"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FII Buy / Sell Radar -->
+      <section id="panel-fii" class="hidden space-y-5">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-semibold text-[var(--foreground)]" id="heading-fii-radar">FII-by-FII Stock Buying &amp; Selling Tracker</h2>
+              <p class="text-xs text-[var(--muted-foreground)]" id="sub-fii-radar">See every major Foreign Institutional Investor active in India — which stocks they bought, which stocks they sold, when, and exact ₹ Cr</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="fii-view-mode" class="px-2.5 py-1.5 text-xs rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="by-fii">View by FII Investor</option>
+                <option value="by-stock">View by Stock (FII Buyers vs Sellers)</option>
+              </select>
+              <select id="fii-stance-filter" class="px-2.5 py-1.5 text-xs rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="all">All FIIs (Buyers &amp; Sellers)</option>
+                <option value="net-buyer">Net FII Buyers Only</option>
+                <option value="net-seller">Net FII Sellers Only</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="fii-radar-content" class="space-y-4"></div>
+      </section>
+
+      <!-- TAB 3: FII & DII Flows -->
+      <section id="panel-flows" class="hidden space-y-5">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-semibold text-[var(--foreground)]" id="heading-flow-explorer">FII &amp; DII Inflow / Outflow Timeline</h2>
+              <p class="text-xs text-[var(--muted-foreground)]" id="sub-flow-explorer">Track exact dates when Foreign Investors, Mutual Funds &amp; Banks injected or pulled out money</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="flow-timeframe" class="px-2.5 py-1.5 text-xs rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="10D">Last 10 Trading Days</option>
+                <option value="1M">December 2026 (Monthly)</option>
+                <option value="6M">Last 6 Months (Monthly Totals)</option>
+              </select>
+              <select id="flow-segment" class="px-2.5 py-1.5 text-xs rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="all">FII + DII Combined</option>
+                <option value="fii">FII / FPI Only</option>
+                <option value="dii">DII (MF + Banks + LIC)</option>
+              </select>
+            </div>
+          </div>
+          <div id="main-flow-chart" class="w-full overflow-x-auto"></div>
+          <div id="flow-hover-readout" class="px-3 py-2 rounded bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
+            <span id="hover-hint">Hover or tap any bar in the chart to inspect exact Gross Buy, Gross Sell, and Net Inflow/Outflow.</span>
+          </div>
+        </div>
+
+        <!-- FII Segment Breakdown + Daily Ledger Table -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+            <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]" id="heading-fii-split">Where FIIs &amp; DIIs Put Money (Dec 2026)</h3>
+            <div id="instrument-split" class="space-y-3"></div>
+          </div>
+          <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+            <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]" id="heading-flow-ledger">Daily / Monthly Inflow &amp; Outflow Ledger (₹ Cr)</h3>
+            <div id="flow-ledger-table" class="overflow-x-auto"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Stock & MF Deals -->
+      <section id="panel-stocks" class="hidden space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-semibold text-[var(--foreground)]" id="heading-stock-tracker">Stock-Wise Institutional Activity</h2>
+              <p class="text-xs text-[var(--muted-foreground)]" id="sub-stock-tracker">Which stocks Mutual Funds, FIIs, Banks, and Insurance funds are buying or selling</p>
+            </div>
+            <button type="button" id="toggle-mobile-filters" class="sm:hidden px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">Filters</button>
+          </div>
+
+          <div id="stock-filters" class="hidden sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-2 border-t border-[var(--card-border)]">
+            <select id="filter-investor-type" class="px-2.5 py-1.5 text-xs rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="all">All Investor Types</option>
+              <option value="FII">FII / FPI</option>
+              <option value="Mutual Fund">Mutual Funds</option>
+              <option value="Bank">Indian Banks</option>
+              <option value="Insurance">Insurance / LIC</option>
+            </select>
+            <select id="filter-action" class="px-2.5 py-1.5 text-xs rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="all">Buy &amp; Sell (All)</option>
+              <option value="BUY">Inflow / Bought Only</option>
+              <option value="SELL">Outflow / Sold Only</option>
+            </select>
+            <select id="filter-sector" class="px-2.5 py-1.5 text-xs rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="all">All Sectors</option>
+              <option value="Banking & Finance">Banking &amp; Finance</option>
+              <option value="IT & Tech">IT &amp; Tech</option>
+              <option value="Energy & Power">Energy &amp; Power</option>
+              <option value="Auto & EV">Auto &amp; EV</option>
+              <option value="Pharma & Healthcare">Pharma &amp; Healthcare</option>
+              <option value="Infra & Defence">Infra &amp; Defence</option>
+              <option value="Telecom & Consumer">Telecom &amp; Consumer</option>
+              <option value="FMCG & Staples">FMCG &amp; Staples</option>
+            </select>
+            <select id="filter-sort" class="px-2.5 py-1.5 text-xs rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="amount-desc">Highest Amount (₹ Cr)</option>
+              <option value="date-desc">Latest Date First</option>
+              <option value="stock-asc">Stock Name (A-Z)</option>
+            </select>
+            <button type="button" id="reset-filters-btn" class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] text-[var(--foreground)]">Reset Filters</button>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4">
+          <div class="flex items-center justify-between pb-3 text-xs text-[var(--muted-foreground)]">
+            <span id="deals-count-label">Showing 0 deals</span>
+            <span id="deals-net-summary" class="font-medium tabular-nums"></span>
+          </div>
+          <div id="full-deals-table" class="overflow-x-auto"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Investors Directory -->
+      <section id="panel-investors" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-[var(--foreground)]" id="heading-directory">Major Investors in Indian Markets</h2>
+            <p class="text-xs text-[var(--muted-foreground)]" id="sub-directory">FIIs, Mutual Fund Houses, Bank Treasuries &amp; DII Giants — portfolios, focus sectors &amp; recent moves</p>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="investor-type-pills"></div>
+        </div>
+        <div id="investors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[var(--border)] bg-[var(--card)] mt-8">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+        <span id="footer-note">Gaurav25T — Institutional news &amp; FII/MF/Bank flow tracker (auto-updated live RSS news + illustrative institutional flow dataset). Not investment advice.</span>
+        <span>NSE • BSE • SEBI MF • NSDL FPI Registry</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/60" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-[var(--border)] flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div id="modal-badge-row" class="flex flex-wrap items-center gap-1.5 mb-1"></div>
+          <h3 id="modal-title" class="text-base sm:text-lg font-semibold text-[var(--foreground)]"></h3>
+        </div>
+        <button type="button" id="modal-close" class="px-2.5 py-1 text-xs font-medium rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--content)] shrink-0">Close ✕</button>
+      </div>
+      <div id="modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-4 text-sm text-[var(--foreground)]"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        lang: 'en',
+        tab: 'overview',
+        search: '',
+        newsCategory: 'All',
+        investorDirType: 'All',
+        flowTimeframe: '10D',
+        flowSegment: 'all',
+        fiiViewMode: 'by-fii',
+        fiiStanceFilter: 'all',
+        liveNews: [],
+        stockFilters: {
+          investorType: 'all',
+          action: 'all',
+          sector: 'all',
+          sort: 'amount-desc'
+        }
+      };
+
+      const i18n = {
+        en: {
+          brandSubtitle: 'India FII Buy/Sell Radar, Mutual Fund, Bank & Institutional News Tracker',
+          searchPlaceholder: 'Search stock, FII, MF, bank...',
+          tabs: {
+            overview: 'Overview & News',
+            fii: 'FII Buy / Sell Radar',
+            flows: 'FII & DII Flows',
+            stocks: 'Stock & MF Deals',
+            investors: 'Investors Directory'
+          },
+          headings: {
+            news: 'Institutional Market Wire',
+            dailyFlow: 'FII vs DII Net Flow (Last 10 Sessions)',
+            subDailyFlow: 'Inflow (Buy) vs Outflow (Sell) in ₹ Crore',
+            sectors: 'Where Money Is Moving (Sectors)',
+            subSectors: '30-Day Combined FII + MF + Bank Net Activity',
+            fiiSpotlight: 'Which FIIs Are Buying & Selling Which Stocks',
+            subFiiSpotlight: 'Quick view of major Foreign Institutional Investors in India right now',
+            recentDeals: 'Latest Stock-Level Moves (Bulk, Block & MF Shifts)',
+            subRecentDeals: 'Click any row to inspect investor details, timing, and rationale',
+            fiiRadar: 'FII-by-FII Stock Buying & Selling Tracker',
+            subFiiRadar: 'See every major Foreign Institutional Investor active in India — which stocks they bought, which stocks they sold, when, and exact ₹ Cr',
+            flowExplorer: 'FII & DII Inflow / Outflow Timeline',
+            subFlowExplorer: 'Track exact dates when Foreign Investors, Mutual Funds & Banks injected or pulled out money',
+            fiiSplit: 'Where FIIs & DIIs Put Money (Dec 2026)',
+            flowLedger: 'Daily / Monthly Inflow & Outflow Ledger (₹ Cr)',
+            stockTracker: 'Stock-Wise Institutional Activity',
+            subStockTracker: 'Which stocks Mutual Funds, FIIs, Banks, and Insurance funds are buying or selling',
+            directory: 'Major Investors in Indian Markets',
+            subDirectory: 'FIIs, Mutual Fund Houses, Bank Treasuries & DII Giants — portfolios, focus sectors & recent moves'
+          },
+          labels: {
+            fullLedger: 'Full Ledger →',
+            viewAllDeals: 'View All Deals →',
+            openFiiRadar: 'Open Full FII Radar →',
+            fiiNet: 'FII Net',
+            diiNet: 'DII / MF / Bank Net',
+            hoverHint: 'Hover or tap any bar in the chart to inspect exact Gross Buy, Gross Sell, and Net Inflow/Outflow.',
+            bought: 'INFLOW / BUY',
+            sold: 'OUTFLOW / SELL',
+            fiiBoughtCol: 'Stocks Bought (Paisa Lagaya)',
+            fiiSoldCol: 'Stocks Sold (Paisa Nikala)',
+            footer: 'Gaurav25T — Institutional news & FII/MF/Bank flow tracker (auto-updated live RSS news + illustrative institutional flow dataset). Not investment advice.'
+          },
+          kpis: [
+            { title: 'FII Net Flow (Dec 2026)', value: '-₹14,680 Cr', sub: 'Outflow in IT & FMCG; Buying in Telecom & Power', tone: 'error', tag: 'FII / FPI' },
+            { title: 'DII Net Flow (Dec 2026)', value: '+₹34,920 Cr', sub: 'Mutual Funds & LIC absorbed FII selling', tone: 'success', tag: 'DII Total' },
+            { title: 'Mutual Fund Equity Buy', value: '+₹26,450 Cr', sub: 'Record ₹25,800 Cr monthly SIP support', tone: 'success', tag: 'Mutual Funds' },
+            { title: 'Bank Treasury Equity & Debt', value: '+₹8,140 Cr', sub: 'SBI, HDFC & ICICI treasuries active in G-Sec & Infra', tone: 'success', tag: 'Indian Banks' }
+          ]
+        },
+        hi: {
+          brandSubtitle: 'भारत के FII ख़रीद-बिक्री रडार, म्यूचुअल फंड, बैंक और मार्केट न्यूज़ ट्रैकर',
+          searchPlaceholder: 'स्टॉक, FII, म्यूचुअल फंड या बैंक खोजें...',
+          tabs: {
+            overview: 'ओवरव्यू और न्यूज़',
+            fii: 'FII ख़रीद-बिक्री रडार',
+            flows: 'FII और DII फ्लो',
+            stocks: 'स्टॉक और MF डील्स',
+            investors: 'इन्वेस्टर्स डायरेक्टरी'
+          },
+          headings: {
+            news: 'इंस्टीट्यूशनल मार्केट न्यूज़ वायर',
+            dailyFlow: 'FII बनाम DII नेट फ्लो (पिछले 10 दिन)',
+            subDailyFlow: 'पैसा डाला (Buy) बनाम पैसा निकाला (Sell) — ₹ करोड़ में',
+            sectors: 'पैसा कहाँ लग रहा है (सेक्टर)',
+            subSectors: '30 दिनों में FII + MF + बैंक का नेट निवेश',
+            fiiSpotlight: 'कौन-कौन से FII किस स्टॉक को खरीद या बेच रहे हैं',
+            subFiiSpotlight: 'भारत में सक्रिय बड़े विदेशी निवेशकों (FII) की ताज़ा ख़रीद-बिक्री',
+            recentDeals: 'ताज़ा स्टॉक डील्स (बल्क, ब्लॉक और म्यूचुअल फंड)',
+            subRecentDeals: 'पूरी जानकारी, तारीख और कारण देखने के लिए किसी भी डील पर क्लिक करें',
+            fiiRadar: 'हर FII की अलग-अलग स्टॉक ख़रीद और बिक्री लिस्ट',
+            subFiiRadar: 'जानें कौन-कौन FII भारत में किस स्टॉक को खरीद रहे हैं और किस स्टॉक को बेच रहे हैं, कब और कितने ₹ करोड़ में',
+            flowExplorer: 'FII और DII इनफ्लो / आउटफ्लो टाइमलाइन',
+            subFlowExplorer: 'देखें किस तारीख को विदेशी निवेशकों (FII), म्यूचुअल फंड और बैंकों ने कितना पैसा डाला या निकाला',
+            fiiSplit: 'पैसा कहाँ-कहाँ लगा (दिसंबर 2026)',
+            flowLedger: 'रोज़ाना / मासिक इनफ्लो और आउटफ्लो लेजर (₹ करोड़)',
+            stockTracker: 'किस स्टॉक में कौन पैसा लगा रहा है',
+            subStockTracker: 'म्यूचुअल फंड, FII, भारतीय बैंक और LIC किस शेयर को खरीद या बेच रहे हैं',
+            directory: 'भारत के बड़े इंस्टीट्यूशनल इन्वेस्टर्स',
+            subDirectory: 'FIIs, म्यूचुअल फंड्स, बैंक ट्रेज़री और LIC — कुल निवेश, पसंदीदा सेक्टर और ताज़ा कदम'
+          },
+          labels: {
+            fullLedger: 'पूरा लेजर देखें →',
+            viewAllDeals: 'सभी डील्स देखें →',
+            openFiiRadar: 'पूरा FII रडार देखें →',
+            fiiNet: 'FII नेट फ्लो',
+            diiNet: 'DII / MF / बैंक नेट',
+            hoverHint: 'सही Buy, Sell और Net राशि देखने के लिए चार्ट के किसी भी बार पर माउस रखें या टैप करें।',
+            bought: 'पैसा लगाया (BUY)',
+            sold: 'पैसा निकाला (SELL)',
+            fiiBoughtCol: 'कौन से स्टॉक खरीदे (Buy)',
+            fiiSoldCol: 'कौन से स्टॉक बेचे (Sell)',
+            footer: 'Gaurav25T — लाइव RSS न्यूज़ और FII/MF/बैंक फ्लो ट्रैकर।'
+          },
+          kpis: [
+            { title: 'FII नेट फ्लो (दिसंबर 2026)', value: '-₹14,680 Cr', sub: 'IT और FMCG से निकासी; Telecom व Power में खरीदारी', tone: 'error', tag: 'विदेशी निवेशक (FII)' },
+            { title: 'DII नेट फ्लो (दिसंबर 2026)', value: '+₹34,920 Cr', sub: 'म्यूचुअल फंड्स और LIC ने बाज़ार को संभाला', tone: 'success', tag: 'घरेलू संस्थाएं (DII)' },
+            { title: 'म्यूचुअल फंड इक्विटी निवेश', value: '+₹26,450 Cr', sub: '₹25,800 Cr के रिकॉर्ड SIP इनफ्लो का सहारा', tone: 'success', tag: 'म्यूचुअल फंड' },
+            { title: 'बैंक ट्रेज़री निवेश', value: '+₹8,140 Cr', sub: 'SBI, HDFC और ICICI बैंकों की Infra व बॉन्ड्स में खरीदारी', tone: 'success', tag: 'भारतीय बैंक' }
+          ]
+        }
+      };
+
+      const fiiProfiles = [
+        {
+          id: 'fii-gs',
+          name: 'Goldman Sachs India / FPI',
+          origin: 'USA (SEBI Cat-I FPI)',
+          indiaExposure: '₹1,42,000 Cr',
+          decNet: 1120,
+          stance: 'net-buyer',
+          lastActive: '30 Dec 2026',
+          summaryEn: 'Actively buying high-growth consumer tech, telecom & defence via NSE block deals while trimming PSU banks.',
+          summaryHi: 'NSE ब्लॉक डील्स के ज़रिए Consumer Tech, Telecom और Defence खरीद रहा है; PSU बैंकों में मुनाफावसूली।',
+          bought: [
+            { symbol: 'ETERNAL', stock: 'Eternal (Zomato)', sector: 'Telecom & Consumer', amountCr: 1180, shares: '4.45 Cr', date: '29 Dec 2026' },
+            { symbol: 'BHARTIARTL', stock: 'Bharti Airtel', sector: 'Telecom & Consumer', amountCr: 620, shares: '38.0 Lakh', date: '27 Dec 2026' },
+            { symbol: 'BEL', stock: 'Bharat Electronics', sector: 'Infra & Defence', amountCr: 410, shares: '1.36 Cr', date: '24 Dec 2026' }
+          ],
+          sold: [
+            { symbol: 'PNB', stock: 'Punjab National Bank', sector: 'Banking & Finance', amountCr: 590, shares: '5.40 Cr', date: '28 Dec 2026' },
+            { symbol: 'WIPRO', stock: 'Wipro', sector: 'IT & Tech', amountCr: 500, shares: '1.68 Cr', date: '23 Dec 2026' }
+          ]
+        },
+        {
+          id: 'fii-cg',
+          name: 'Capital Group / EuroPacific FPI',
+          origin: 'USA (Long-Only Global Fund)',
+          indiaExposure: '₹1,95,000 Cr',
+          decNet: 2290,
+          stance: 'net-buyer',
+          lastActive: '30 Dec 2026',
+          summaryEn: 'Long-term conviction buyer in Indian telecom, private banking, and power transmission; lightly pared IT.',
+          summaryHi: 'Telecom, Private Banks और Power में लंबी अवधि के लिए बड़ी खरीदारी; IT में हल्की बिक्री।',
+          bought: [
+            { symbol: 'BHARTIARTL', stock: 'Bharti Airtel', sector: 'Telecom & Consumer', amountCr: 1840, shares: '1.12 Cr', date: '30 Dec 2026' },
+            { symbol: 'ICICIBANK', stock: 'ICICI Bank', sector: 'Banking & Finance', amountCr: 980, shares: '75.8 Lakh', date: '26 Dec 2026' },
+            { symbol: 'POWERGRID', stock: 'Power Grid Corp', sector: 'Energy & Power', amountCr: 540, shares: '1.68 Cr', date: '24 Dec 2026' }
+          ],
+          sold: [
+            { symbol: 'TECHM', stock: 'Tech Mahindra', sector: 'IT & Tech', amountCr: 640, shares: '37.2 Lakh', date: '27 Dec 2026' },
+            { symbol: 'ASIANPAINT', stock: 'Asian Paints', sector: 'FMCG & Staples', amountCr: 430, shares: '17.9 Lakh', date: '20 Dec 2026' }
+          ]
+        },
+        {
+          id: 'fii-ms',
+          name: 'Morgan Stanley Asia (Singapore) FPI',
+          origin: 'Singapore / USA',
+          indiaExposure: '₹1,18,000 Cr',
+          decNet: -1490,
+          stance: 'net-seller',
+          lastActive: '30 Dec 2026',
+          summaryEn: 'Reduced exposure in large-cap IT & autos ahead of Q3 earnings while adding select retail & pharma names.',
+          summaryHi: 'Q3 नतीजों से पहले बड़े IT और Auto शेयरों में बिक्री; Retail और Pharma में थोड़ी खरीदारी।',
+          bought: [
+            { symbol: 'TRENT', stock: 'Trent Ltd', sector: 'Telecom & Consumer', amountCr: 740, shares: '10.6 Lakh', date: '29 Dec 2026' },
+            { symbol: 'SUNPHARMA', stock: 'Sun Pharma', sector: 'Pharma & Healthcare', amountCr: 480, shares: '26.0 Lakh', date: '24 Dec 2026' }
+          ],
+          sold: [
+            { symbol: 'INFY', stock: 'Infosys', sector: 'IT & Tech', amountCr: 1960, shares: '1.05 Cr', date: '30 Dec 2026' },
+            { symbol: 'MARUTI', stock: 'Maruti Suzuki', sector: 'Auto & EV', amountCr: 750, shares: '6.4 Lakh', date: '26 Dec 2026' }
+          ]
+        },
+        {
+          id: 'fii-vg',
+          name: 'Vanguard Emerging Markets Fund',
+          origin: 'USA (Passive Index Giant)',
+          indiaExposure: '₹2,65,000 Cr',
+          decNet: -3450,
+          stance: 'net-seller',
+          lastActive: '27 Dec 2026',
+          summaryEn: 'Year-end MSCI/FTSE index rebalancing drove outflows in Reliance & HDFC Bank; added newly upgraded mid-caps.',
+          summaryHi: 'साल के अंत की इंडेक्स रीबैलेंसिंग में Reliance व HDFC Bank बेचे, नए इंडेक्स शेयर खरीदे।',
+          bought: [
+            { symbol: 'BEL', stock: 'Bharat Electronics', sector: 'Infra & Defence', amountCr: 610, shares: '2.02 Cr', date: '26 Dec 2026' },
+            { symbol: 'TRENT', stock: 'Trent Ltd', sector: 'Telecom & Consumer', amountCr: 490, shares: '7.0 Lakh', date: '26 Dec 2026' }
+          ],
+          sold: [
+            { symbol: 'RELIANCE', stock: 'Reliance Industries', sector: 'Energy & Power', amountCr: 1690, shares: '1.31 Cr', date: '27 Dec 2026' },
+            { symbol: 'HDFCBANK', stock: 'HDFC Bank', sector: 'Banking & Finance', amountCr: 1580, shares: '89.8 Lakh', date: '27 Dec 2026' },
+            { symbol: 'ITC', stock: 'ITC Ltd', sector: 'FMCG & Staples', amountCr: 1280, shares: '2.68 Cr', date: '24 Dec 2026' }
+          ]
+        },
+        {
+          id: 'fii-br',
+          name: 'BlackRock Global India FPI',
+          origin: 'USA / Luxembourg',
+          indiaExposure: '₹2,10,000 Cr',
+          decNet: -1910,
+          stance: 'net-seller',
+          lastActive: '29 Dec 2026',
+          summaryEn: 'Trimmed FMCG staples on weak urban demand while rotating fresh capital into Power & Capital Goods.',
+          summaryHi: 'शहरी मांग कम होने से FMCG बेचा और Power व Infra में नया पैसा लगाया।',
+          bought: [
+            { symbol: 'NTPC', stock: 'NTPC Ltd', sector: 'Energy & Power', amountCr: 820, shares: '2.07 Cr', date: '29 Dec 2026' },
+            { symbol: 'LT', stock: 'Larsen & Toubro', sector: 'Infra & Defence', amountCr: 670, shares: '18.2 Lakh', date: '26 Dec 2026' }
+          ],
+          sold: [
+            { symbol: 'HINDUNILVR', stock: 'Hindustan Unilever', sector: 'FMCG & Staples', amountCr: 1420, shares: '58.0 Lakh', date: '24 Dec 2026' },
+            { symbol: 'TCS', stock: 'TCS', sector: 'IT & Tech', amountCr: 1120, shares: '27.3 Lakh', date: '23 Dec 2026' },
+            { symbol: 'NESTLEIND', stock: 'Nestle India', sector: 'FMCG & Staples', amountCr: 860, shares: '38.4 Lakh', date: '20 Dec 2026' }
+          ]
+        },
+        {
+          id: 'fii-fid',
+          name: 'Fidelity International FPI',
+          origin: 'UK / Hong Kong',
+          indiaExposure: '₹94,500 Cr',
+          decNet: -870,
+          stance: 'net-seller',
+          lastActive: '28 Dec 2026',
+          summaryEn: 'Booked profits in TCS & Infosys; selectively bought Healthcare & EV auto plays.',
+          summaryHi: 'TCS और Infosys में मुनाफा निकाला; Pharma और EV Auto में खरीदारी की।',
+          bought: [
+            { symbol: 'CIPLA', stock: 'Cipla Ltd', sector: 'Pharma & Healthcare', amountCr: 590, shares: '39.8 Lakh', date: '28 Dec 2026' },
+            { symbol: 'TATAMOTORS', stock: 'Tata Motors', sector: 'Auto & EV', amountCr: 510, shares: '64.0 Lakh', date: '24 Dec 2026' }
+          ],
+          sold: [
+            { symbol: 'TCS', stock: 'TCS', sector: 'IT & Tech', amountCr: 1510, shares: '36.8 Lakh', date: '19 Dec 2026' },
+            { symbol: 'INFY', stock: 'Infosys', sector: 'IT & Tech', amountCr: 460, shares: '24.7 Lakh', date: '23 Dec 2026' }
+          ]
+        },
+        {
+          id: 'fii-adia',
+          name: 'Abu Dhabi Investment Authority (ADIA) / GIC',
+          origin: 'UAE & Singapore (Sovereign Wealth)',
+          indiaExposure: '₹1,76,000 Cr',
+          decNet: 2140,
+          stance: 'net-buyer',
+          lastActive: '30 Dec 2026',
+          summaryEn: 'Sovereign wealth funds accumulated large-cap private banks, green energy, and infrastructure assets.',
+          summaryHi: 'सॉवरेन वेल्थ फंड्स ने भारत के बड़े बैंकों, ग्रीन एनर्जी और इंफ्रा में लंबा निवेश किया।',
+          bought: [
+            { symbol: 'HDFCBANK', stock: 'HDFC Bank', sector: 'Banking & Finance', amountCr: 1150, shares: '65.3 Lakh', date: '30 Dec 2026' },
+            { symbol: 'POWERGRID', stock: 'Power Grid Corp', sector: 'Energy & Power', amountCr: 720, shares: '2.24 Cr', date: '27 Dec 2026' },
+            { symbol: 'LT', stock: 'Larsen & Toubro', sector: 'Infra & Defence', amountCr: 590, shares: '16.0 Lakh', date: '23 Dec 2026' }
+          ],
+          sold: [
+            { symbol: 'COALINDIA', stock: 'Coal India', sector: 'Energy & Power', amountCr: 320, shares: '78.0 Lakh', date: '20 Dec 2026' }
+          ]
+        },
+        {
+          id: 'fii-nomura',
+          name: 'Nomura India Investment Fund',
+          origin: 'Japan (SEBI Cat-I FPI)',
+          indiaExposure: '₹62,400 Cr',
+          decNet: 740,
+          stance: 'net-buyer',
+          lastActive: '29 Dec 2026',
+          summaryEn: 'Bullish on Indian defence manufacturing, railways, and private lenders; pared consumer staples.',
+          summaryHi: 'डिफेंस, रेलवे और प्राइवेट बैंकों में खरीदारी; FMCG से कुछ पैसा निकाला।',
+          bought: [
+            { symbol: 'BEL', stock: 'Bharat Electronics', sector: 'Infra & Defence', amountCr: 680, shares: '2.25 Cr', date: '29 Dec 2026' },
+            { symbol: 'ICICIBANK', stock: 'ICICI Bank', sector: 'Banking & Finance', amountCr: 520, shares: '40.2 Lakh', date: '24 Dec 2026' }
+          ],
+          sold: [
+            { symbol: 'HINDUNILVR', stock: 'Hindustan Unilever', sector: 'FMCG & Staples', amountCr: 460, shares: '18.8 Lakh', date: '26 Dec 2026' }
+          ]
+        }
+      ];
+
+      const baseNewsArticles = [
+        {
+          id: 'n1',
+          category: 'FII Flows',
+          date: '31 Dec 2026 • 09:42 IST',
+          investor: 'Foreign Institutional Investors (FPIs)',
+          action: 'MIXED',
+          amount: '-₹2,140 Cr Net',
+          titleEn: 'FIIs Pull ₹2,140 Cr from Indian IT & FMCG Ahead of Q3 Earnings, Rotate ₹1,480 Cr into Telecom & Power',
+          titleHi: 'तिमाही नतीजों से पहले FIIs ने IT और FMCG से ₹2,140 Cr निकाले, लेकिन Telecom व Power में ₹1,480 Cr लगाए',
+          summaryEn: 'NSDL and exchange provisional data show Morgan Stanley & Fidelity trimming IT exporters while Capital Group, ADIA & Goldman Sachs accumulate Bharti Airtel, Power Grid, and BEL.',
+          summaryHi: 'NSDL के आंकड़ों के अनुसार Morgan Stanley व Fidelity ने IT शेयर बेचे, जबकि Capital Group, ADIA व Goldman Sachs ने Bharti Airtel, Power Grid और BEL खरीदे।',
+          where: 'Telecom, Power & Defence (+), IT & FMCG (-)',
+          when: '26 Dec – 30 Dec 2026',
+          whyEn: 'Rising US Treasury yields triggered tactical FPI profit-booking in rate-sensitive IT names, while domestic capex visibility kept FIIs constructive on power transmission and telecom ARPU growth.',
+          whyHi: 'अमेरिकी बॉन्ड यील्ड बढ़ने से IT शेयरों में बिकवाली हुई, लेकिन भारत में इंफ्रास्ट्रक्चर और टेलीकॉम ग्रोथ के चलते इन सेक्टर्स में निवेश जारी रहा।',
+          stocksMentioned: ['BHARTIARTL', 'POWERGRID', 'INFY', 'TCS', 'BEL']
+        },
+        {
+          id: 'n2',
+          category: 'Mutual Funds',
+          date: '30 Dec 2026 • 18:15 IST',
+          investor: 'SBI Mutual Fund & HDFC AMC',
+          action: 'BUY',
+          amount: '+₹3,890 Cr',
+          titleEn: 'Domestic Mutual Funds Deploy ₹3,890 Cr Across Private Banks and Capital Goods After December Dip',
+          titleHi: 'म्यूचुअल फंड्स ने दिसंबर की गिरावट में प्राइवेट बैंकों और कैपिटल गुड्स में ₹3,890 Cr का निवेश किया',
+          summaryEn: 'Backed by steady ₹25,800 Cr monthly SIP inflows, SBI MF, HDFC MF, and ICICI Pru MF increased stakes in HDFC Bank, ICICI Bank, and Larsen & Toubro.',
+          summaryHi: 'लगातार SIP इनफ्लो के दम पर SBI MF, HDFC MF और ICICI Pru MF ने HDFC Bank, ICICI Bank और L&T में हिस्सेदारी बढ़ाई।',
+          where: 'Banking & Finance, Infrastructure',
+          when: '24 Dec – 30 Dec 2026',
+          whyEn: 'Equity mutual funds held ~4.6% cash reserves entering December and deployed aggressively as Nifty valuations cooled near 20x forward earnings.',
+          whyHi: 'फंड हाउसेस के पास नकदी (cash) मौजूद थी, जिसे उन्होंने बाज़ार की गिरावट में बड़े बैंकों और इंफ्रा शेयरों में लगाया।',
+          stocksMentioned: ['HDFCBANK', 'ICICIBANK', 'LT']
+        },
+        {
+          id: 'n3',
+          category: 'Banks',
+          date: '30 Dec 2026 • 14:30 IST',
+          investor: 'SBI Treasury & Axis Bank Treasury',
+          action: 'BUY',
+          amount: '+₹4,250 Cr',
+          titleEn: 'Indian PSU & Private Bank Treasuries Step Up Buying in Sovereign Bonds and Energy Majors',
+          titleHi: 'SBI और Axis समेत भारतीय बैंकों की ट्रेज़री ने बॉन्ड्स और Energy शेयरों में ₹4,250 Cr लगाए',
+          summaryEn: 'Treasury desks at SBI, HDFC Bank, and Axis Bank added long-duration G-Secs and strategic equity blocks in NTPC and ONGC ahead of FY27 liquidity easing expectations.',
+          summaryHi: 'RBI की लिक्विडिटी और ब्याज दरों में राहत की उम्मीद में बैंकों ने सरकारी बॉन्ड्स और NTPC, ONGC जैसे शेयरों में निवेश किया।',
+          where: 'G-Sec Bonds, Power & Energy',
+          when: '20 Dec – 30 Dec 2026',
+          whyEn: 'Expectations of RBI liquidity injection in Q4 FY27 made 10-year yields and high-dividend PSU utilities attractive for bank investment books.',
+          whyHi: 'अच्छे डिविडेंड और सुरक्षित रिटर्न की वजह से बैंकों ने पावर और एनर्जी कंपनियों को चुना।',
+          stocksMentioned: ['NTPC', 'ONGC', 'SBIN']
+        },
+        {
+          id: 'n4',
+          category: 'Bulk & Block Deals',
+          date: '29 Dec 2026 • 17:05 IST',
+          investor: 'Goldman Sachs FPI & Nippon India MF',
+          action: 'BUY',
+          amount: '+₹1,920 Cr',
+          titleEn: 'Block Deal Alert: Goldman Sachs & Nippon India MF Pick Up ₹1,920 Cr Worth Shares in Eternal (Zomato) & Trent',
+          titleHi: 'ब्लॉक डील अलर्ट: Goldman Sachs और Nippon India MF ने Eternal (Zomato) व Trent में ₹1,920 Cr के शेयर खरीदे',
+          summaryEn: 'An early PE investor pared a 1.1% stake via NSE block window; domestic MFs and global long-only FIIs absorbed the entire supply without price slippage.',
+          summaryHi: 'एक पुराने निवेशक के हिस्सा बेचने पर FII और म्यूचुअल फंड ने तुरंत पूरा शेयर खरीद लिया।',
+          where: 'Consumer Tech & Retail',
+          when: '29 Dec 2026 • 09:15 IST Window',
+          whyEn: 'Strong quick-commerce unit economics and festive Q3 retail footfall attracted long-only institutional buyers.',
+          whyHi: 'क्विक-कॉमर्स और रिटेल में तेज़ मुनाफ़े की वजह से बड़े निवेशकों ने हिस्सेदारी बढ़ाई।',
+          stocksMentioned: ['ETERNAL', 'TRENT']
+        },
+        {
+          id: 'n5',
+          category: 'FII Flows',
+          date: '27 Dec 2026 • 19:20 IST',
+          investor: 'Vanguard EM & BlackRock India Fund',
+          action: 'SELL',
+          amount: '-₹3,110 Cr',
+          titleEn: 'Global Passive Funds Rebalance Year-End Weights: ₹3,110 Cr Outflow from Reliance & Consumer Staples',
+          titleHi: 'साल के अंत की रीबैलेंसिंग में Vanguard व BlackRock ने Reliance और FMCG से ₹3,110 Cr निकाले',
+          summaryEn: 'Year-end MSCI & FTSE index weight adjustments alongside muted urban FMCG volume growth led passive foreign funds to trim HUL, ITC, and Reliance.',
+          summaryHi: 'इंडेक्स वेट एडजस्टमेंट और FMCG सेक्टर में धीमी मांग के कारण विदेशी पैसिव फंड्स ने कुछ हिस्सा बेचा।',
+          where: 'Oil & Gas, FMCG',
+          when: '23 Dec – 27 Dec 2026',
+          whyEn: 'Mechanical year-end portfolio rebalancing across emerging markets rather than India-specific structural exit.',
+          whyHi: 'यह साल के अंत की रूटीन पोर्टफोलियो रीबैलेंसिंग है, न कि भारत से स्थायी निकासी।',
+          stocksMentioned: ['RELIANCE', 'HINDUNILVR', 'ITC']
+        },
+        {
+          id: 'n6',
+          category: 'Mutual Funds',
+          date: '26 Dec 2026 • 16:40 IST',
+          investor: 'Parag Parikh & Quant Mutual Fund',
+          action: 'BUY',
+          amount: '+₹1,640 Cr',
+          titleEn: 'Flexi-Cap Funds Accumulate Pharma & EV Auto Ancillaries on Export Order Visibility',
+          titleHi: 'Parag Parikh और Quant म्यूचुअल फंड ने Pharma और Auto/EV शेयरों में ₹1,640 Cr लगाए',
+          summaryEn: 'Monthly portfolio disclosures show fresh additions in Sun Pharma, Cipla, and Tata Motors as specialty drug approvals and EV margins strengthen.',
+          summaryHi: 'नए एक्सपोर्ट ऑर्डर और बेहतर मार्जिन को देखते हुए फ्लेक्सी-कैप फंड्स ने Pharma और Auto में निवेश बढ़ाया।',
+          where: 'Pharma & Healthcare, Auto & EV',
+          when: '15 Dec – 26 Dec 2026',
+          whyEn: 'Defensive earnings stability in US specialty pharma and domestic hybrid/EV adoption.',
+          whyHi: 'अमेरिकी मार्केट में दवाओं की मंजूरी और भारत में EV की बढ़ती बिक्री इसका मुख्य कारण है।',
+          stocksMentioned: ['SUNPHARMA', 'CIPLA', 'TATAMOTORS']
+        }
+      ];
+
+      const dailyFlows10D = [
+        { label: '17 Dec', fiiBuy: 12410, fiiSell: 14190, fiiNet: -1780, diiBuy: 13800, diiSell: 10940, diiNet: 2860 },
+        { label: '18 Dec', fiiBuy: 11200, fiiSell: 13650, fiiNet: -2450, diiBuy: 14210, diiSell: 10890, diiNet: 3320 },
+        { label: '19 Dec', fiiBuy: 15840, fiiSell: 14120, fiiNet: 1720, diiBuy: 11900, diiSell: 10420, diiNet: 1480 },
+        { label: '20 Dec', fiiBuy: 13100, fiiSell: 16210, fiiNet: -3110, diiBuy: 16400, diiSell: 11750, diiNet: 4650 },
+        { label: '23 Dec', fiiBuy: 10950, fiiSell: 13840, fiiNet: -2890, diiBuy: 14950, diiSell: 11240, diiNet: 3710 },
+        { label: '24 Dec', fiiBuy: 11800, fiiSell: 13120, fiiNet: -1320, diiBuy: 13600, diiSell: 10680, diiNet: 2920 },
+        { label: '26 Dec', fiiBuy: 14600, fiiSell: 12950, fiiNet: 1650, diiBuy: 12100, diiSell: 10450, diiNet: 1650 },
+        { label: '27 Dec', fiiBuy: 12300, fiiSell: 15410, fiiNet: -3110, diiBuy: 15800, diiSell: 11420, diiNet: 4380 },
+        { label: '29 Dec', fiiBuy: 14920, fiiSell: 13180, fiiNet: 1740, diiBuy: 13450, diiSell: 11220, diiNet: 2230 },
+        { label: '30 Dec', fiiBuy: 11640, fiiSell: 13780, fiiNet: -2140, diiBuy: 15620, diiSell: 11180, diiNet: 4440 }
+      ];
+
+      const monthlyFlows6M = [
+        { label: 'Jul 2026', fiiBuy: 284000, fiiSell: 261200, fiiNet: 22800, diiBuy: 256000, diiSell: 232400, diiNet: 23600 },
+        { label: 'Aug 2026', fiiBuy: 271500, fiiSell: 289400, fiiNet: -17900, diiBuy: 294100, diiSell: 252800, diiNet: 41300 },
+        { label: 'Sep 2026', fiiBuy: 312000, fiiSell: 296500, fiiNet: 15500, diiBuy: 278400, diiSell: 249100, diiNet: 29300 },
+        { label: 'Oct 2026', fiiBuy: 265800, fiiSell: 304200, fiiNet: -38400, diiBuy: 332000, diiSell: 276500, diiNet: 55500 },
+        { label: 'Nov 2026', fiiBuy: 279400, fiiSell: 291100, fiiNet: -11700, diiBuy: 298000, diiSell: 262400, diiNet: 35600 },
+        { label: 'Dec 2026', fiiBuy: 261900, fiiSell: 276580, fiiNet: -14680, diiBuy: 289400, diiSell: 254480, diiNet: 34920 }
+      ];
+
+      const decExtendedFlows = [
+        { label: '02 Dec', fiiBuy: 13400, fiiSell: 12100, fiiNet: 1300, diiBuy: 12400, diiSell: 10900, diiNet: 1500 },
+        { label: '04 Dec', fiiBuy: 14100, fiiSell: 16200, fiiNet: -2100, diiBuy: 14900, diiSell: 11200, diiNet: 3700 },
+        { label: '06 Dec', fiiBuy: 12900, fiiSell: 14500, fiiNet: -1600, diiBuy: 13800, diiSell: 11100, diiNet: 2700 },
+        { label: '09 Dec', fiiBuy: 15200, fiiSell: 13400, fiiNet: 1800, diiBuy: 12100, diiSell: 10500, diiNet: 1600 },
+        { label: '11 Dec', fiiBuy: 11800, fiiSell: 14900, fiiNet: -3100, diiBuy: 15200, diiSell: 11400, diiNet: 3800 },
+        { label: '13 Dec', fiiBuy: 12600, fiiSell: 14970, fiiNet: -2370, diiBuy: 14700, diiSell: 11320, diiNet: 3380 },
+        ...dailyFlows10D
+      ];
+
+      const sectorFlows = [
+        { sector: 'Banking & Finance', fii: -1820, mfBank: 9450, net: 7630 },
+        { sector: 'Energy & Power', fii: 2410, mfBank: 4680, net: 7090 },
+        { sector: 'Infra & Defence', fii: 1680, mfBank: 4210, net: 5890 },
+        { sector: 'Telecom & Consumer', fii: 2150, mfBank: 2940, net: 5090 },
+        { sector: 'Pharma & Healthcare', fii: 920, mfBank: 3180, net: 4100 },
+        { sector: 'Auto & EV', fii: -740, mfBank: 2890, net: 2150 },
+        { sector: 'IT & Tech', fii: -8420, mfBank: 2140, net: -6280 },
+        { sector: 'FMCG & Staples', fii: -5210, mfBank: 1420, net: -3790 }
+      ];
+
+      const stockDeals = [
+        { id: 'd1', stock: 'HDFC Bank', symbol: 'HDFCBANK', sector: 'Banking & Finance', investor: 'SBI Mutual Fund', investorType: 'Mutual Fund', action: 'BUY', amountCr: 2180, shares: '1.24 Cr shares', date: '2026-12-30', dealType: 'MF Monthly Addition', rationaleEn: 'Deploying SIP inflows at attractive 2.2x price-to-book valuation as deposit growth outpaces credit.', rationaleHi: 'अच्छे वैल्यूएशन और मजबूत डिपॉजिट ग्रोथ के चलते SBI MF ने SIP का पैसा लगाया।' },
+        { id: 'd2', stock: 'Bharti Airtel', symbol: 'BHARTIARTL', sector: 'Telecom & Consumer', investor: 'Capital Group / EuroPacific FPI', investorType: 'FII', action: 'BUY', amountCr: 1840, shares: '1.12 Cr shares', date: '2026-12-30', dealType: 'Exchange Block Deal', rationaleEn: 'Strong free cash flow expansion and rising mobile ARPU attracted fresh foreign long-only allocation.', rationaleHi: 'बेहतर ARPU और मजबूत कैश फ्लो के कारण विदेशी फंड्स ने बड़ी खरीदारी की।' },
+        { id: 'd3', stock: 'Infosys', symbol: 'INFY', sector: 'IT & Tech', investor: 'Morgan Stanley Asia FPI', investorType: 'FII', action: 'SELL', amountCr: 1960, shares: '1.05 Cr shares', date: '2026-12-30', dealType: 'FII Cash Outflow', rationaleEn: 'Tactical profit booking ahead of Q3 seasonal furloughs and higher US bond yields.', rationaleHi: 'तिमाही नतीजों से पहले विदेशी निवेशकों ने मुनाफावसूली कर पैसा निकाला।' },
+        { id: 'd4', stock: 'HDFC Bank', symbol: 'HDFCBANK', sector: 'Banking & Finance', investor: 'ADIA / GIC Sovereign FPI', investorType: 'FII', action: 'BUY', amountCr: 1150, shares: '65.3 Lakh shares', date: '2026-12-30', dealType: 'FII Sovereign Buy', rationaleEn: 'Sovereign wealth funds absorbed passive index selling on long-term credit expansion.', rationaleHi: 'सॉवरेन फंड्स ने HDFC Bank में लंबी अवधि के लिए खरीदारी की।' },
+        { id: 'd5', stock: 'NTPC', symbol: 'NTPC', sector: 'Energy & Power', investor: 'SBI Treasury & LIC', investorType: 'Bank', action: 'BUY', amountCr: 1620, shares: '4.10 Cr shares', date: '2026-12-29', dealType: 'Institutional Accumulation', rationaleEn: 'Bank treasury & PSU insurer increased weight on renewable capacity expansion and steady dividend yield.', rationaleHi: 'रिन्यूएबल एनर्जी विस्तार और सुरक्षित डिविडेंड के लिए बैंक ट्रेज़री ने हिस्सेदारी बढ़ाई।' },
+        { id: 'd6', stock: 'Eternal (Zomato)', symbol: 'ETERNAL', sector: 'Telecom & Consumer', investor: 'Goldman Sachs FPI', investorType: 'FII', action: 'BUY', amountCr: 1180, shares: '4.45 Cr shares', date: '2026-12-29', dealType: 'NSE Block Window', rationaleEn: 'Absorbed PE fund exit on Blinkit dark-store expansion and food delivery profitability.', rationaleHi: 'Blinkit के विस्तार और बढ़ते मुनाफ़े को देखते हुए Goldman Sachs ने ब्लॉक डील में खरीदारी की।' },
+        { id: 'd7', stock: 'Bharat Electronics (BEL)', symbol: 'BEL', sector: 'Infra & Defence', investor: 'Nomura India FPI', investorType: 'FII', action: 'BUY', amountCr: 680, shares: '2.25 Cr shares', date: '2026-12-29', dealType: 'FII Cash Inflow', rationaleEn: 'Strong defence order pipeline and indigenisation tailwinds.', rationaleHi: 'रक्षा क्षेत्र में बढ़ते ऑर्डर को देखते हुए Nomura ने BEL खरीदा।' },
+        { id: 'd8', stock: 'Larsen & Toubro', symbol: 'LT', sector: 'Infra & Defence', investor: 'HDFC Mutual Fund', investorType: 'Mutual Fund', action: 'BUY', amountCr: 1710, shares: '46.5 Lakh shares', date: '2026-12-28', dealType: 'MF Portfolio Shift', rationaleEn: 'Record ₹5.1 Lakh Cr order book and domestic power/defence capex visibility.', rationaleHi: 'रिकॉर्ड ऑर्डर बुक और सरकारी इंफ्रास्ट्रक्चर खर्च के चलते HDFC MF ने खरीदा।' },
+        { id: 'd9', stock: 'Reliance Industries', symbol: 'RELIANCE', sector: 'Energy & Power', investor: 'Vanguard EM Index Fund', investorType: 'FII', action: 'SELL', amountCr: 1690, shares: '1.31 Cr shares', date: '2026-12-27', dealType: 'Year-End Index Rebalance', rationaleEn: 'Mechanical EM weight adjustment at year-end close across mega-cap index constituents.', rationaleHi: 'साल के अंत की इंडेक्स रीबैलेंसिंग की वजह से पैसिव फंड्स ने शेयर बेचे।' },
+        { id: 'd10', stock: 'HDFC Bank', symbol: 'HDFCBANK', sector: 'Banking & Finance', investor: 'Vanguard EM Index Fund', investorType: 'FII', action: 'SELL', amountCr: 1580, shares: '89.8 Lakh shares', date: '2026-12-27', dealType: 'Year-End Index Rebalance', rationaleEn: 'Passive index weight trim at year-end.', rationaleHi: 'इंडेक्स रीबैलेंसिंग के कारण Vanguard ने हिस्सा घटाया।' },
+        { id: 'd11', stock: 'ICICI Bank', symbol: 'ICICIBANK', sector: 'Banking & Finance', investor: 'ICICI Prudential MF', investorType: 'Mutual Fund', action: 'BUY', amountCr: 1490, shares: '1.15 Cr shares', date: '2026-12-26', dealType: 'MF Core Addition', rationaleEn: 'Consistent RoA > 2.3% and clean asset quality kept domestic funds overweight.', rationaleHi: 'मजबूत मुनाफ़े और कम NPA के चलते म्यूचुअल फंड्स ने लगातार खरीदारी जारी रखी।' },
+        { id: 'd12', stock: 'Tata Motors', symbol: 'TATAMOTORS', sector: 'Auto & EV', investor: 'Quant Mutual Fund', investorType: 'Mutual Fund', action: 'BUY', amountCr: 940, shares: '1.18 Cr shares', date: '2026-12-26', dealType: 'Active MF Buy', rationaleEn: 'JLR debt reduction milestone and domestic CNG/EV market share gains.', rationaleHi: 'JLR का कर्ज घटने और EV बिक्री बढ़ने से फंड ने निवेश बढ़ाया।' },
+        { id: 'd13', stock: 'Hindustan Unilever', symbol: 'HINDUNILVR', sector: 'FMCG & Staples', investor: 'BlackRock Global FPI', investorType: 'FII', action: 'SELL', amountCr: 1420, shares: '58.0 Lakh shares', date: '2026-12-24', dealType: 'FII Cash Outflow', rationaleEn: 'Slow urban volume growth and raw material margin pressure prompted FPI trimming.', rationaleHi: 'शहरी इलाकों में कम बिक्री ग्रोथ की वजह से विदेशी फंड ने हिस्सा घटाया।' },
+        { id: 'd14', stock: 'Sun Pharma', symbol: 'SUNPHARMA', sector: 'Pharma & Healthcare', investor: 'Parag Parikh Flexi Cap', investorType: 'Mutual Fund', action: 'BUY', amountCr: 780, shares: '42.2 Lakh shares', date: '2026-12-23', dealType: 'MF Addition', rationaleEn: 'US specialty portfolio growth and debt-free balance sheet.', rationaleHi: 'अमेरिका में स्पेशलिटी दवाओं की मजबूत बिक्री के कारण खरीदारी की।' },
+        { id: 'd15', stock: 'Bharat Electronics (BEL)', symbol: 'BEL', sector: 'Infra & Defence', investor: 'HDFC Bank Treasury', investorType: 'Bank', action: 'BUY', amountCr: 890, shares: '2.95 Cr shares', date: '2026-12-23', dealType: 'Treasury Equity Book', rationaleEn: 'Defence indigenisation orders and multi-year earnings visibility.', rationaleHi: 'रक्षा क्षेत्र में स्वदेशी ऑर्डर बढ़ने के चलते बैंक ट्रेज़री ने निवेश किया।' },
+        { id: 'd16', stock: 'State Bank of India', symbol: 'SBIN', sector: 'Banking & Finance', investor: 'LIC of India', investorType: 'Insurance', action: 'BUY', amountCr: 1350, shares: '1.62 Cr shares', date: '2026-12-20', dealType: 'DII Accumulation', rationaleEn: 'Long-term treasury and corporate loan growth conviction by India’s largest insurer.', rationaleHi: 'LIC ने मजबूत लोन ग्रोथ को देखते हुए SBI में बड़ा निवेश किया।' },
+        { id: 'd17', stock: 'TCS', symbol: 'TCS', sector: 'IT & Tech', investor: 'Fidelity International FPI', investorType: 'FII', action: 'SELL', amountCr: 1510, shares: '36.8 Lakh shares', date: '2026-12-19', dealType: 'FII Cash Outflow', rationaleEn: 'Reduced US discretionary IT spend outlook led to partial profit booking.', rationaleHi: 'विदेशी क्लाइंट्स के खर्च में सावधानी के चलते FIIs ने कुछ मुनाफा निकाला।' }
+      ];
+
+      const investorsDirectory = [
+        { name: 'SBI Mutual Fund', type: 'Mutual Fund', aum: '₹10.9 Lakh Cr', decNet: '+₹6,420 Cr', stance: 'Aggressive Buyer', topSectors: ['Banking & Finance', 'Energy & Power', 'Infra & Defence'], topStocks: ['HDFCBANK', 'ICICIBANK', 'LT', 'SBIN'], noteEn: 'India’s largest AMC deploying steady SIP inflows into large-cap private banks and infrastructure leaders.', noteHi: 'भारत का सबसे बड़ा म्यूचुअल फंड, जो SIP के पैसों को बड़े बैंकों और इंफ्रा शेयरों में लगा रहा है।' },
+        { name: 'HDFC Mutual Fund', type: 'Mutual Fund', aum: '₹7.8 Lakh Cr', decNet: '+₹4,810 Cr', stance: 'Steady Buyer', topSectors: ['Banking & Finance', 'Infra & Defence', 'Pharma & Healthcare'], topStocks: ['HDFCBANK', 'LT', 'NTPC', 'SUNPHARMA'], noteEn: 'Focused on domestic cyclicals, capital goods, and large corporate banks.', noteHi: 'कैपिटल गुड्स, इंफ्रा और बड़े बैंकों में लगातार खरीदारी कर रहा है।' },
+        { name: 'Goldman Sachs India / FPI', type: 'FII', aum: '₹1.42 Lakh Cr (India Eq.)', decNet: '+₹1,120 Cr', stance: 'Selective Buyer', topSectors: ['Telecom & Consumer', 'Infra & Defence', 'Power'], topStocks: ['ETERNAL', 'BHARTIARTL', 'BEL'], noteEn: 'Active in NSE block deals for high-growth consumer tech, telecom, and defence names.', noteHi: 'ब्लॉक डील्स के ज़रिए Telecom, Consumer Tech और Defence में पैसा लगा रहा है।' },
+        { name: 'Vanguard Emerging Markets', type: 'FII', aum: '₹2.65 Lakh Cr (India Eq.)', decNet: '-₹3,450 Cr', stance: 'Index Rebalancer (Seller)', topSectors: ['Energy & Power', 'IT & Tech', 'Banking & Finance'], topStocks: ['RELIANCE', 'INFY', 'HDFCBANK'], noteEn: 'Passive global index giant; Dec outflows driven by year-end MSCI/FTSE rebalancing.', noteHi: 'दिसंबर के अंत में इंडेक्स रीबैलेंसिंग की वजह से अस्थायी निकासी।' },
+        { name: 'ADIA & GIC Sovereign FPI', type: 'FII', aum: '₹1.76 Lakh Cr (India Eq.)', decNet: '+₹2,140 Cr', stance: 'Long-Term Buyer', topSectors: ['Banking & Finance', 'Energy & Power', 'Infra & Defence'], topStocks: ['HDFCBANK', 'POWERGRID', 'LT'], noteEn: 'Sovereign wealth funds quietly accumulating Indian core infrastructure and private banks.', noteHi: 'सरकारी विदेशी फंड्स जो भारत के इंफ्रा और बड़े बैंकों में लंबा निवेश कर रहे हैं।' },
+        { name: 'SBI & HDFC Bank Treasuries', type: 'Bank', aum: '₹18.4 Lakh Cr (Inv. Book)', decNet: '+₹8,140 Cr', stance: 'Bond & Utility Buyer', topSectors: ['G-Sec Bonds', 'Energy & Power', 'Infra & Defence'], topStocks: ['NTPC', 'ONGC', 'BEL'], noteEn: 'Commercial bank treasuries stepping up sovereign bond and high-dividend PSU equity allocations.', noteHi: 'सरकारी बॉन्ड्स और अच्छा डिविडेंड देने वाले पावर/डिफेंस शेयरों में निवेश।' },
+        { name: 'LIC of India', type: 'Insurance', aum: '₹54.2 Lakh Cr', decNet: '+₹5,960 Cr', stance: 'Contrarian Buyer', topSectors: ['Banking & Finance', 'Energy & Power', 'IT & Tech'], topStocks: ['SBIN', 'NTPC', 'ITC', 'TCS'], noteEn: 'Stepping in as a stabilizing buyer whenever FIIs sell blue-chip Nifty constituents.', noteHi: 'जब FIIs बड़े शेयर बेचते हैं, तब LIC निचले स्तरों पर खरीदारी कर बाज़ार को संभालती है।' }
+      ];
+
+      function formatCr(val) {
+        const sign = val > 0 ? '+' : val < 0 ? '-' : '';
+        return sign + '₹' + Math.abs(val).toLocaleString('en-IN') + ' Cr';
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+      }
+
+      function getAllNews() {
+        return [...state.liveNews, ...baseNewsArticles];
+      }
+
+      async function loadLiveNews() {
+        try {
+          const res = await fetch('./data/live-news.json', { cache: 'no-store' });
+          if (!res.ok) return;
+          const payload = await res.json();
+          if (Array.isArray(payload.items) && payload.items.length > 0) {
+            state.liveNews = payload.items;
+            const dt = payload.updatedAt ? new Date(payload.updatedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+            document.getElementById('dataset-badge').textContent = dt ? `Live RSS Updated • ${dt} IST` : 'Live RSS Connected';
+            renderNews();
+          }
+        } catch (e) {
+          // fallback silently to built-in articles
+        }
+      }
+
+      function renderHeaderAndLabels() {
+        const t = i18n[state.lang];
+        document.getElementById('brand-subtitle').textContent = t.brandSubtitle;
+        document.getElementById('global-search').placeholder = t.searchPlaceholder;
+        document.getElementById('mobile-search').placeholder = t.searchPlaceholder;
+
+        document.getElementById('tab-overview').textContent = t.tabs.overview;
+        document.getElementById('tab-fii').textContent = t.tabs.fii;
+        document.getElementById('tab-flows').textContent = t.tabs.flows;
+        document.getElementById('tab-stocks').textContent = t.tabs.stocks;
+        document.getElementById('tab-investors').textContent = t.tabs.investors;
+
+        document.getElementById('heading-news').textContent = t.headings.news;
+        document.getElementById('heading-daily-flow').textContent = t.headings.dailyFlow;
+        document.getElementById('sub-daily-flow').textContent = t.headings.subDailyFlow;
+        document.getElementById('heading-sectors').textContent = t.headings.sectors;
+        document.getElementById('sub-sectors').textContent = t.headings.subSectors;
+        document.getElementById('heading-fii-spotlight').textContent = t.headings.fiiSpotlight;
+        document.getElementById('sub-fii-spotlight').textContent = t.headings.subFiiSpotlight;
+        document.getElementById('heading-recent-deals').textContent = t.headings.recentDeals;
+        document.getElementById('sub-recent-deals').textContent = t.headings.subRecentDeals;
+        document.getElementById('heading-fii-radar').textContent = t.headings.fiiRadar;
+        document.getElementById('sub-fii-radar').textContent = t.headings.subFiiRadar;
+        document.getElementById('heading-flow-explorer').textContent = t.headings.flowExplorer;
+        document.getElementById('sub-flow-explorer').textContent = t.headings.subFlowExplorer;
+        document.getElementById('heading-fii-split').textContent = t.headings.fiiSplit;
+        document.getElementById('heading-flow-ledger').textContent = t.headings.flowLedger;
+        document.getElementById('heading-stock-tracker').textContent = t.headings.stockTracker;
+        document.getElementById('sub-stock-tracker').textContent = t.headings.subStockTracker;
+        document.getElementById('heading-directory').textContent = t.headings.directory;
+        document.getElementById('sub-directory').textContent = t.headings.subDirectory;
+
+        document.getElementById('goto-flows-btn').textContent = t.labels.fullLedger;
+        document.getElementById('goto-stocks-btn').textContent = t.labels.viewAllDeals;
+        document.getElementById('goto-fii-btn').textContent = t.labels.openFiiRadar;
+        document.getElementById('legend-fii').textContent = t.labels.fiiNet;
+        document.getElementById('legend-dii').textContent = t.labels.diiNet;
+        document.getElementById('hover-hint').textContent = t.labels.hoverHint;
+        document.getElementById('footer-note').textContent = t.labels.footer;
+
+        const enBtn = document.getElementById('lang-en');
+        const hiBtn = document.getElementById('lang-hi');
+        if (state.lang === 'en') {
+          enBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]';
+          hiBtn.className = 'px-2.5 py-1 text-xs font-medium rounded text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        } else {
+          hiBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]';
+          enBtn.className = 'px-2.5 py-1 text-xs font-medium rounded text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === state.tab;
+          btn.className = active
+            ? 'tab-btn px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[var(--primary)] text-[var(--foreground)] whitespace-nowrap'
+            : 'tab-btn px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap';
+        });
+
+        ['overview', 'fii', 'flows', 'stocks', 'investors'].forEach(id => {
+          document.getElementById('panel-' + id).classList.toggle('hidden', state.tab !== id);
+        });
+      }
+
+      function renderKPIs() {
+        const kpis = i18n[state.lang].kpis;
+        document.getElementById('kpi-grid').innerHTML = kpis.map(k => {
+          const valColor = k.tone === 'error' ? 'text-[var(--error)]' : 'text-[var(--success)]';
+          return `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 sm:p-4 flex flex-col justify-between gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(k.title)}</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${escapeHtml(k.tag)}</span>
+              </div>
+              <div class="text-xl sm:text-2xl font-bold tabular-nums ${valColor}">${escapeHtml(k.value)}</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-snug">${escapeHtml(k.sub)}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderNews() {
+        const cats = ['All', 'FII Flows', 'Mutual Funds', 'Banks', 'Bulk & Block Deals'];
+        document.getElementById('news-category-pills').innerHTML = cats.map(c => {
+          const active = state.newsCategory === c;
+          return `<button type="button" data-news-cat="${c}" class="news-cat-btn px-2.5 py-1 text-xs rounded-md whitespace-nowrap transition-colors ${
+            active
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold'
+              : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          }">${escapeHtml(c)}</button>`;
+        }).join('');
+
+        const q = state.search.trim().toLowerCase();
+        const allNews = getAllNews();
+        const filtered = allNews.filter(n => {
+          const catOk = state.newsCategory === 'All' || n.category === state.newsCategory;
+          if (!catOk) return false;
+          if (!q) return true;
+          return (
+            n.titleEn.toLowerCase().includes(q) ||
+            n.titleHi.toLowerCase().includes(q) ||
+            n.investor.toLowerCase().includes(q) ||
+            n.where.toLowerCase().includes(q) ||
+            (n.stocksMentioned || []).some(s => s.toLowerCase().includes(q))
+          );
+        });
+
+        const listEl = document.getElementById('news-list');
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-6 text-center text-xs text-[var(--muted-foreground)]">No news stories match your search or category filter.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.slice(0, 12).map(n => {
+          const title = state.lang === 'hi' ? n.titleHi : n.titleEn;
+          const summary = state.lang === 'hi' ? n.summaryHi : n.summaryEn;
+          const badgeTone = n.action === 'BUY'
+            ? 'text-[var(--success)] border-[var(--success)]'
+            : n.action === 'SELL'
+              ? 'text-[var(--error)] border-[var(--error)]'
+              : n.action === 'LIVE'
+                ? 'text-[var(--link)] border-[var(--link)]'
+                : 'text-[var(--warning)] border-[var(--warning)]';
+
+          return `
+            <article class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 hover:border-[var(--primary)] transition-colors cursor-pointer news-card" data-news-id="${escapeHtml(n.id)}">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2 py-0.5 rounded bg-[var(--content)] text-[var(--foreground)] font-medium">${escapeHtml(n.category)}</span>
+                  <span class="text-[var(--muted-foreground)]">${escapeHtml(n.date)}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded border text-xs font-semibold tabular-nums ${badgeTone}">${escapeHtml(n.amount)}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)] leading-snug mb-1.5">${escapeHtml(title)}</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed mb-3">${escapeHtml(summary)}</p>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
+                <span class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">${escapeHtml(n.investor)}</strong> • ${escapeHtml(n.where)}</span>
+                <div class="flex flex-wrap gap-1">
+                  ${(n.stocksMentioned || []).slice(0, 4).map(s => `<span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)] font-mono text-xs text-[var(--foreground)]">${escapeHtml(s)}</span>`).join('')}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderOverviewFiiSpotlight() {
+        const q = state.search.trim().toLowerCase();
+        const list = fiiProfiles.filter(f => {
+          if (!q) return true;
+          return (
+            f.name.toLowerCase().includes(q) ||
+            f.bought.some(b => b.symbol.toLowerCase().includes(q) || b.stock.toLowerCase().includes(q)) ||
+            f.sold.some(s => s.symbol.toLowerCase().includes(q) || s.stock.toLowerCase().includes(q))
+          );
+        }).slice(0, 3);
+
+        document.getElementById('overview-fii-grid').innerHTML = list.map(f => {
+          const isBuy = f.decNet >= 0;
+          return `
+            <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-3 space-y-2.5 cursor-pointer hover:border-[var(--primary)] fii-spotlight-card" data-fii-id="${f.id}">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-[var(--foreground)] truncate">${escapeHtml(f.name)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(f.origin)}</div>
+                </div>
+                <span class="text-xs font-bold tabular-nums shrink-0 ${isBuy ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${formatCr(f.decNet)}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+                  <div class="font-semibold text-[var(--success)] mb-1">Bought (+)</div>
+                  ${f.bought.slice(0, 2).map(b => `<div class="truncate text-[var(--foreground)]">${escapeHtml(b.symbol)} <span class="text-[var(--muted-foreground)] tabular-nums">+₹${b.amountCr}</span></div>`).join('')}
+                </div>
+                <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+                  <div class="font-semibold text-[var(--error)] mb-1">Sold (-)</div>
+                  ${f.sold.slice(0, 2).map(s => `<div class="truncate text-[var(--foreground)]">${escapeHtml(s.symbol)} <span class="text-[var(--muted-foreground)] tabular-nums">-₹${s.amountCr}</span></div>`).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderFiiRadarTab() {
+        const container = document.getElementById('fii-radar-content');
+        const q = state.search.trim().toLowerCase();
+        const t = i18n[state.lang].labels;
+
+        if (state.fiiViewMode === 'by-fii') {
+          const list = fiiProfiles.filter(f => {
+            if (state.fiiStanceFilter !== 'all' && f.stance !== state.fiiStanceFilter) return false;
+            if (!q) return true;
+            return (
+              f.name.toLowerCase().includes(q) ||
+              f.origin.toLowerCase().includes(q) ||
+              f.bought.some(b => b.symbol.toLowerCase().includes(q) || b.stock.toLowerCase().includes(q)) ||
+              f.sold.some(s => s.symbol.toLowerCase().includes(q) || s.stock.toLowerCase().includes(q))
+            );
+          });
+
+          if (!list.length) {
+            container.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-6 text-center text-xs text-[var(--muted-foreground)]">No FII investors match your search or filter.</div>`;
+            return;
+          }
+
+          container.innerHTML = list.map(f => {
+            const isPos = f.decNet >= 0;
+            const summary = state.lang === 'hi' ? f.summaryHi : f.summaryEn;
+            const totalBought = f.bought.reduce((a, b) => a + b.amountCr, 0);
+            const totalSold = f.sold.reduce((a, s) => a + s.amountCr, 0);
+
+            return `
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+                <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-base font-semibold text-[var(--foreground)]">${escapeHtml(f.name)}</h3>
+                      <span class="px-2 py-0.5 rounded bg-[var(--content)] text-xs text-[var(--muted-foreground)]">${escapeHtml(f.origin)}</span>
+                    </div>
+                    <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(summary)}</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-4 text-xs shrink-0">
+                    <div>
+                      <span class="text-[var(--muted-foreground)] block">India Exposure</span>
+                      <strong class="tabular-nums text-[var(--foreground)]">${escapeHtml(f.indiaExposure)}</strong>
+                    </div>
+                    <div>
+                      <span class="text-[var(--muted-foreground)] block">Dec Net Flow</span>
+                      <strong class="tabular-nums text-sm ${isPos ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${formatCr(f.decNet)}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-3 space-y-2">
+                    <div class="flex items-center justify-between text-xs pb-1.5 border-b border-[var(--card-border)]">
+                      <span class="font-semibold text-[var(--success)]">${escapeHtml(t.fiiBoughtCol)}</span>
+                      <span class="font-semibold tabular-nums text-[var(--success)]">+₹${totalBought.toLocaleString('en-IN')} Cr</span>
+                    </div>
+                    <div class="divide-y divide-[var(--card-border)]">
+                      ${f.bought.map(b => `
+                        <div class="py-2 flex items-center justify-between gap-2 text-xs">
+                          <div class="min-w-0">
+                            <div class="font-semibold text-[var(--foreground)]">${escapeHtml(b.stock)} <span class="font-mono text-[var(--muted-foreground)]">(${escapeHtml(b.symbol)})</span></div>
+                            <div class="text-[var(--muted-foreground)]">${escapeHtml(b.sector)} • ${escapeHtml(b.date)}</div>
+                          </div>
+                          <div class="text-right tabular-nums shrink-0">
+                            <div class="font-semibold text-[var(--success)]">+₹${b.amountCr.toLocaleString('en-IN')} Cr</div>
+                            <div class="text-[var(--muted-foreground)]">${escapeHtml(b.shares)}</div>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-3 space-y-2">
+                    <div class="flex items-center justify-between text-xs pb-1.5 border-b border-[var(--card-border)]">
+                      <span class="font-semibold text-[var(--error)]">${escapeHtml(t.fiiSoldCol)}</span>
+                      <span class="font-semibold tabular-nums text-[var(--error)]">-₹${totalSold.toLocaleString('en-IN')} Cr</span>
+                    </div>
+                    <div class="divide-y divide-[var(--card-border)]">
+                      ${f.sold.map(s => `
+                        <div class="py-2 flex items-center justify-between gap-2 text-xs">
+                          <div class="min-w-0">
+                            <div class="font-semibold text-[var(--foreground)]">${escapeHtml(s.stock)} <span class="font-mono text-[var(--muted-foreground)]">(${escapeHtml(s.symbol)})</span></div>
+                            <div class="text-[var(--muted-foreground)]">${escapeHtml(s.sector)} • ${escapeHtml(s.date)}</div>
+                          </div>
+                          <div class="text-right tabular-nums shrink-0">
+                            <div class="font-semibold text-[var(--error)]">-₹${s.amountCr.toLocaleString('en-IN')} Cr</div>
+                            <div class="text-[var(--muted-foreground)]">${escapeHtml(s.shares)}</div>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          const stockMap = {};
+          fiiProfiles.forEach(f => {
+            if (state.fiiStanceFilter !== 'all' && f.stance !== state.fiiStanceFilter) return;
+            f.bought.forEach(b => {
+              if (!stockMap[b.symbol]) stockMap[b.symbol] = { symbol: b.symbol, stock: b.stock, sector: b.sector, buyers: [], sellers: [] };
+              stockMap[b.symbol].buyers.push({ fii: f.name, amountCr: b.amountCr, shares: b.shares, date: b.date });
+            });
+            f.sold.forEach(s => {
+              if (!stockMap[s.symbol]) stockMap[s.symbol] = { symbol: s.symbol, stock: s.stock, sector: s.sector, buyers: [], sellers: [] };
+              stockMap[s.symbol].sellers.push({ fii: f.name, amountCr: s.amountCr, shares: s.shares, date: s.date });
+            });
+          });
+
+          const stocksArr = Object.values(stockMap).filter(st => {
+            if (!q) return true;
+            return (
+              st.symbol.toLowerCase().includes(q) ||
+              st.stock.toLowerCase().includes(q) ||
+              st.sector.toLowerCase().includes(q) ||
+              st.buyers.some(b => b.fii.toLowerCase().includes(q)) ||
+              st.sellers.some(s => s.fii.toLowerCase().includes(q))
+            );
+          }).sort((a, b) => {
+            const totA = a.buyers.reduce((x, y) => x + y.amountCr, 0) + a.sellers.reduce((x, y) => x + y.amountCr, 0);
+            const totB = b.buyers.reduce((x, y) => x + y.amountCr, 0) + b.sellers.reduce((x, y) => x + y.amountCr, 0);
+            return totB - totA;
+          });
+
+          if (!stocksArr.length) {
+            container.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-6 text-center text-xs text-[var(--muted-foreground)]">No stock FII activity matches your search.</div>`;
+            return;
+          }
+
+          container.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${stocksArr.map(st => {
+                const buySum = st.buyers.reduce((a, b) => a + b.amountCr, 0);
+                const sellSum = st.sellers.reduce((a, s) => a + s.amountCr, 0);
+                const net = buySum - sellSum;
+                return `
+                  <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+                    <div class="flex items-start justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+                      <div>
+                        <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">${escapeHtml(st.stock)} <span class="font-mono text-xs text-[var(--muted-foreground)]">(${escapeHtml(st.symbol)})</span></h3>
+                        <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(st.sector)}</span>
+                      </div>
+                      <div class="text-right text-xs">
+                        <span class="text-[var(--muted-foreground)] block">Net FII Flow</span>
+                        <strong class="tabular-nums text-sm ${net >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${formatCr(net)}</strong>
+                      </div>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                      <div>
+                        <div class="font-semibold text-[var(--success)] mb-1">FIIs Buying (${st.buyers.length})</div>
+                        ${st.buyers.length
+                          ? st.buyers.map(b => `<div class="flex justify-between gap-2 py-1 border-b border-[var(--card-border)] last:border-0"><span>${escapeHtml(b.fii)} <span class="text-[var(--muted-foreground)]">(${escapeHtml(b.date)})</span></span><span class="tabular-nums font-semibold text-[var(--success)]">+₹${b.amountCr.toLocaleString('en-IN')} Cr</span></div>`).join('')
+                          : `<div class="text-[var(--muted-foreground)]">No major FII buying reported in this window</div>`}
+                      </div>
+                      <div class="pt-1">
+                        <div class="font-semibold text-[var(--error)] mb-1">FIIs Selling (${st.sellers.length})</div>
+                        ${st.sellers.length
+                          ? st.sellers.map(s => `<div class="flex justify-between gap-2 py-1 border-b border-[var(--card-border)] last:border-0"><span>${escapeHtml(s.fii)} <span class="text-[var(--muted-foreground)]">(${escapeHtml(s.date)})</span></span><span class="tabular-nums font-semibold text-[var(--error)]">-₹${s.amountCr.toLocaleString('en-IN')} Cr</span></div>`).join('')
+                          : `<div class="text-[var(--muted-foreground)]">No major FII selling reported in this window</div>`}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+      }
+
+      function renderFlowChartSVG(targetId, data, segment, heightPx, interactive) {
+        const container = document.getElementById(targetId);
+        const barGroupWidth = data.length > 12 ? 42 : 52;
+        const padLeft = 52;
+        const padRight = 16;
+        const padTop = 18;
+        const padBottom = 30;
+        const width = Math.max(340, padLeft + padRight + data.length * barGroupWidth);
+        const height = heightPx;
+        const plotH = height - padTop - padBottom;
+
+        let maxAbs = 1000;
+        data.forEach(d => {
+          if (segment === 'all' || segment === 'fii') maxAbs = Math.max(maxAbs, Math.abs(d.fiiNet));
+          if (segment === 'all' || segment === 'dii') maxAbs = Math.max(maxAbs, Math.abs(d.diiNet));
+        });
+        maxAbs = Math.ceil(maxAbs / 500) * 500;
+
+        const zeroY = padTop + plotH / 2;
+        const scaleY = (plotH / 2) / maxAbs;
+
+        const barsHtml = data.map((d, idx) => {
+          const cx = padLeft + idx * barGroupWidth + barGroupWidth / 2;
+          let rects = '';
+          const bw = segment === 'all' ? 12 : 20;
+
+          if (segment === 'all' || segment === 'fii') {
+            const h = Math.max(2, Math.abs(d.fiiNet) * scaleY);
+            const y = d.fiiNet >= 0 ? zeroY - h : zeroY;
+            const x = segment === 'all' ? cx - bw - 2 : cx - bw / 2;
+            const fill = d.fiiNet >= 0 ? 'var(--chart-1)' : 'var(--error)';
+            rects += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="2" fill="${fill}" opacity="0.9"></rect>`;
+          }
+          if (segment === 'all' || segment === 'dii') {
+            const h = Math.max(2, Math.abs(d.diiNet) * scaleY);
+            const y = d.diiNet >= 0 ? zeroY - h : zeroY;
+            const x = segment === 'all' ? cx + 2 : cx - bw / 2;
+            const fill = d.diiNet >= 0 ? 'var(--chart-2)' : 'var(--error)';
+            rects += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="2" fill="${fill}" opacity="0.9"></rect>`;
+          }
+
+          const hitAttr = interactive ? `data-flow-idx="${idx}" class="flow-bar-group cursor-pointer"` : '';
+          return `
+            <g ${hitAttr}>
+              <rect x="${cx - barGroupWidth / 2}" y="${padTop}" width="${barGroupWidth}" height="${plotH}" fill="transparent"></rect>
+              ${rects}
+              <text x="${cx}" y="${height - 8}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${escapeHtml(d.label.replace(' 2026', ''))}</text>
+            </g>
+          `;
+        }).join('');
+
+        const topLabel = '+' + (maxAbs >= 10000 ? (maxAbs / 1000).toFixed(0) + 'k' : maxAbs);
+        const botLabel = '-' + (maxAbs >= 10000 ? (maxAbs / 1000).toFixed(0) + 'k' : maxAbs);
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${width} ${height}" class="w-full" style="min-width:${width}px;height:${height}px" role="img" aria-label="FII and DII net flow bar chart">
+            <line x1="${padLeft}" y1="${padTop}" x2="${width - padRight}" y2="${padTop}" stroke="var(--card-border)" stroke-dasharray="3 3" />
+            <line x1="${padLeft}" y1="${zeroY}" x2="${width - padRight}" y2="${zeroY}" stroke="var(--border)" stroke-width="1.5" />
+            <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="var(--card-border)" stroke-dasharray="3 3" />
+            <text x="${padLeft - 6}" y="${padTop + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${topLabel}</text>
+            <text x="${padLeft - 6}" y="${zeroY + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">0</text>
+            <text x="${padLeft - 6}" y="${padTop + plotH + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${botLabel}</text>
+            ${barsHtml}
+          </svg>
+        `;
+
+        if (interactive) {
+          container.querySelectorAll('.flow-bar-group').forEach(g => {
+            const showReadout = () => {
+              const d = data[Number(g.dataset.flowIdx)];
+              const readout = document.getElementById('flow-hover-readout');
+              readout.innerHTML = `
+                <span class="font-semibold text-[var(--foreground)]">${escapeHtml(d.label)}</span>
+                <span class="tabular-nums">FII Buy: <strong>₹${d.fiiBuy.toLocaleString('en-IN')} Cr</strong> | Sell: <strong>₹${d.fiiSell.toLocaleString('en-IN')} Cr</strong> | Net: <strong class="${d.fiiNet >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${formatCr(d.fiiNet)}</strong></span>
+                <span class="tabular-nums">DII Net: <strong class="${d.diiNet >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${formatCr(d.diiNet)}</strong></span>
+              `;
+            };
+            g.addEventListener('mouseenter', showReadout);
+            g.addEventListener('click', showReadout);
+          });
+        }
+      }
+
+      function renderSectors() {
+        const maxVal = Math.max(...sectorFlows.map(s => Math.abs(s.net)));
+        document.getElementById('sector-bars').innerHTML = sectorFlows.map(s => {
+          const pct = Math.round((Math.abs(s.net) / maxVal) * 100);
+          const isPos = s.net >= 0;
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs gap-2">
+                <span class="font-medium text-[var(--foreground)] truncate">${escapeHtml(s.sector)}</span>
+                <span class="tabular-nums font-semibold shrink-0 ${isPos ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${formatCr(s.net)}</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden">
+                <div class="h-full rounded-full ${isPos ? 'bg-[var(--success)]' : 'bg-[var(--error)]'}" style="width: ${pct}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] tabular-nums">
+                <span>FII: ${formatCr(s.fii)}</span>
+                <span>MF/Bank: ${formatCr(s.mfBank)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderDealsTable(targetId, dealsList) {
+        const el = document.getElementById(targetId);
+        const t = i18n[state.lang].labels;
+        if (!dealsList.length) {
+          el.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] py-6 text-center">No institutional stock deals match your current filters.</p>`;
+          return;
+        }
+        el.innerHTML = `
+          <table class="w-full text-left border-collapse text-xs min-w-[680px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Stock &amp; Sector</th>
+                <th class="py-2 px-3 font-medium">Investor / Institution</th>
+                <th class="py-2 px-3 font-medium">Action</th>
+                <th class="py-2 px-3 font-medium text-right">Amount</th>
+                <th class="py-2 pl-3 font-medium text-right">Date &amp; Type</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              ${dealsList.map(d => {
+                const isBuy = d.action === 'BUY';
+                return `
+                  <tr class="hover:bg-[var(--content)] cursor-pointer deal-row transition-colors" data-deal-id="${d.id}">
+                    <td class="py-2.5 pr-3">
+                      <div class="font-semibold text-[var(--foreground)]">${escapeHtml(d.stock)} <span class="font-mono text-[var(--muted-foreground)]">(${escapeHtml(d.symbol)})</span></div>
+                      <div class="text-[var(--muted-foreground)]">${escapeHtml(d.sector)}</div>
+                    </td>
+                    <td class="py-2.5 px-3">
+                      <div class="font-medium text-[var(--foreground)]">${escapeHtml(d.investor)}</div>
+                      <div class="text-[var(--muted-foreground)]">${escapeHtml(d.investorType)}</div>
+                    </td>
+                    <td class="py-2.5 px-3">
+                      <span class="px-2 py-0.5 rounded font-semibold ${isBuy ? 'bg-[var(--background)] text-[var(--success)] border border-[var(--success)]' : 'bg-[var(--background)] text-[var(--error)] border border-[var(--error)]'}">
+                        ${escapeHtml(isBuy ? t.bought : t.sold)}
+                      </span>
+                    </td>
+                    <td class="py-2.5 px-3 text-right tabular-nums">
+                      <div class="font-semibold ${isBuy ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${isBuy ? '+' : '-'}₹${d.amountCr.toLocaleString('en-IN')} Cr</div>
+                      <div class="text-[var(--muted-foreground)]">${escapeHtml(d.shares)}</div>
+                    </td>
+                    <td class="py-2.5 pl-3 text-right">
+                      <div class="font-medium tabular-nums text-[var(--foreground)]">${escapeHtml(d.date)}</div>
+                      <div class="text-[var(--muted-foreground)]">${escapeHtml(d.dealType)}</div>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      function renderFlowsTab() {
+        const data = state.flowTimeframe === '6M'
+          ? monthlyFlows6M
+          : state.flowTimeframe === '1M'
+            ? decExtendedFlows
+            : dailyFlows10D;
+
+        renderFlowChartSVG('main-flow-chart', data, state.flowSegment, 260, true);
+
+        const splits = [
+          { name: 'Mutual Funds (Equity Cash)', val: '+₹26,450 Cr', pct: 78, pos: true },
+          { name: 'Banks & Treasuries (G-Sec + Eq)', val: '+₹8,140 Cr', pct: 38, pos: true },
+          { name: 'Insurance / LIC (Large Cap Eq)', val: '+₹5,960 Cr', pct: 28, pos: true },
+          { name: 'FII Cash Equity (Secondary)', val: '-₹17,920 Cr', pct: 64, pos: false },
+          { name: 'FII Primary / IPO & QIP', val: '+₹3,240 Cr', pct: 22, pos: true }
+        ];
+        document.getElementById('instrument-split').innerHTML = splits.map(s => `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[var(--foreground)] font-medium">${escapeHtml(s.name)}</span>
+              <span class="tabular-nums font-semibold ${s.pos ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${escapeHtml(s.val)}</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden">
+              <div class="h-full rounded-full ${s.pos ? 'bg-[var(--chart-2)]' : 'bg-[var(--error)]'}" style="width:${s.pct}%"></div>
+            </div>
+          </div>
+        `).join('');
+
+        const rows = [...data].reverse();
+        document.getElementById('flow-ledger-table').innerHTML = `
+          <table class="w-full text-left border-collapse text-xs min-w-[620px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Date / Period</th>
+                <th class="py-2 px-3 font-medium text-right">FII Gross Buy</th>
+                <th class="py-2 px-3 font-medium text-right">FII Gross Sell</th>
+                <th class="py-2 px-3 font-medium text-right">FII Net</th>
+                <th class="py-2 px-3 font-medium text-right">DII Net (MF+Bank)</th>
+                <th class="py-2 pl-3 font-medium text-right">Combined Market Net</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)] tabular-nums">
+              ${rows.map(r => {
+                const comb = r.fiiNet + r.diiNet;
+                return `
+                  <tr class="hover:bg-[var(--content)]">
+                    <td class="py-2 pr-3 font-semibold text-[var(--foreground)]">${escapeHtml(r.label)}</td>
+                    <td class="py-2 px-3 text-right text-[var(--muted-foreground)]">₹${r.fiiBuy.toLocaleString('en-IN')}</td>
+                    <td class="py-2 px-3 text-right text-[var(--muted-foreground)]">₹${r.fiiSell.toLocaleString('en-IN')}</td>
+                    <td class="py-2 px-3 text-right font-semibold ${r.fiiNet >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${formatCr(r.fiiNet)}</td>
+                    <td class="py-2 px-3 text-right font-semibold ${r.diiNet >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${formatCr(r.diiNet)}</td>
+                    <td class="py-2 pl-3 text-right font-semibold ${comb >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${formatCr(comb)}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      function renderStocksTab() {
+        const q = state.search.trim().toLowerCase();
+        const f = state.stockFilters;
+        let list = stockDeals.filter(d => {
+          if (f.investorType !== 'all' && d.investorType !== f.investorType) return false;
+          if (f.action !== 'all' && d.action !== f.action) return false;
+          if (f.sector !== 'all' && d.sector !== f.sector) return false;
+          if (q) {
+            const match =
+              d.stock.toLowerCase().includes(q) ||
+              d.symbol.toLowerCase().includes(q) ||
+              d.investor.toLowerCase().includes(q) ||
+              d.sector.toLowerCase().includes(q);
+            if (!match) return false;
+          }
+          return true;
+        });
+
+        if (f.sort === 'amount-desc') list.sort((a, b) => b.amountCr - a.amountCr);
+        else if (f.sort === 'date-desc') list.sort((a, b) => b.date.localeCompare(a.date));
+        else if (f.sort === 'stock-asc') list.sort((a, b) => a.stock.localeCompare(b.stock));
+
+        const netSum = list.reduce((acc, d) => acc + (d.action === 'BUY' ? d.amountCr : -d.amountCr), 0);
+        document.getElementById('deals-count-label').textContent = `Showing ${list.length} institutional deals`;
+        const sumEl = document.getElementById('deals-net-summary');
+        sumEl.textContent = `Filtered Net Flow: ${formatCr(netSum)}`;
+        sumEl.className = `font-semibold tabular-nums ${netSum >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}`;
+
+        renderDealsTable('full-deals-table', list);
+      }
+
+      function renderInvestorsTab() {
+        const types = ['All', 'Mutual Fund', 'FII', 'Bank', 'Insurance'];
+        document.getElementById('investor-type-pills').innerHTML = types.map(t => {
+          const active = state.investorDirType === t;
+          return `<button type="button" data-inv-type="${t}" class="inv-type-btn px-2.5 py-1 text-xs rounded-md whitespace-nowrap ${
+            active
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold'
+              : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          }">${escapeHtml(t)}</button>`;
+        }).join('');
+
+        const q = state.search.trim().toLowerCase();
+        const list = investorsDirectory.filter(inv => {
+          if (state.investorDirType !== 'All' && inv.type !== state.investorDirType) return false;
+          if (!q) return true;
+          return (
+            inv.name.toLowerCase().includes(q) ||
+            inv.topSectors.some(s => s.toLowerCase().includes(q)) ||
+            inv.topStocks.some(s => s.toLowerCase().includes(q))
+          );
+        });
+
+        document.getElementById('investors-grid').innerHTML = list.map(inv => {
+          const isNeg = inv.decNet.startsWith('-');
+          const note = state.lang === 'hi' ? inv.noteHi : inv.noteEn;
+          return `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-xs px-2 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)]">${escapeHtml(inv.type)}</span>
+                    <h3 class="text-base font-semibold text-[var(--foreground)] mt-1.5">${escapeHtml(inv.name)}</h3>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-xs text-[var(--muted-foreground)]">Dec Flow</div>
+                    <div class="text-sm font-bold tabular-nums ${isNeg ? 'text-[var(--error)]' : 'text-[var(--success)]'}">${escapeHtml(inv.decNet)}</div>
+                  </div>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] flex items-center justify-between border-y border-[var(--card-border)] py-1.5">
+                  <span>AUM / Book: <strong class="text-[var(--foreground)]">${escapeHtml(inv.aum)}</strong></span>
+                  <span class="font-medium text-[var(--foreground)]">${escapeHtml(inv.stance)}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(note)}</p>
+              </div>
+              <div class="space-y-2 pt-1">
+                <div class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Focus Sectors:</strong> ${escapeHtml(inv.topSectors.join(', '))}</div>
+                <div class="flex flex-wrap gap-1">
+                  ${inv.topStocks.map(st => `<button type="button" data-jump-stock="${st}" class="jump-stock-btn px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--foreground)]">${escapeHtml(st)}</button>`).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openModal(badges, title, bodyHtml) {
+        document.getElementById('modal-badge-row').innerHTML = badges.map(b =>
+          `<span class="px-2 py-0.5 rounded text-xs font-medium bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)]">${escapeHtml(b)}</span>`
+        ).join('');
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = bodyHtml;
+        const modal = document.getElementById('detail-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('detail-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function renderAll() {
+        renderHeaderAndLabels();
+        renderKPIs();
+        renderNews();
+        renderFlowChartSVG('mini-flow-chart', dailyFlows10D, 'all', 190, false);
+        renderSectors();
+        renderOverviewFiiSpotlight();
+
+        const q = state.search.trim().toLowerCase();
+        const overviewDeals = stockDeals.filter(d => {
+          if (!q) return true;
+          return d.stock.toLowerCase().includes(q) || d.symbol.toLowerCase().includes(q) || d.investor.toLowerCase().includes(q);
+        }).slice(0, 6);
+        renderDealsTable('overview-deals-table', overviewDeals);
+
+        renderFiiRadarTab();
+        renderFlowsTab();
+        renderStocksTab();
+        renderInvestorsTab();
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.tab = btn.dataset.tab;
+          renderAll();
+        });
+      });
+
+      document.getElementById('goto-flows-btn').addEventListener('click', () => {
+        state.tab = 'flows';
+        renderAll();
+      });
+
+      document.getElementById('goto-stocks-btn').addEventListener('click', () => {
+        state.tab = 'stocks';
+        renderAll();
+      });
+
+      document.getElementById('goto-fii-btn').addEventListener('click', () => {
+        state.tab = 'fii';
+        renderAll();
+      });
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isLight = document.documentElement.classList.toggle('light');
+        document.getElementById('theme-toggle').textContent = isLight ? 'Dark' : 'Light';
+      });
+
+      document.getElementById('lang-en').addEventListener('click', () => {
+        state.lang = 'en';
+        renderAll();
+      });
+
+      document.getElementById('lang-hi').addEventListener('click', () => {
+        state.lang = 'hi';
+        renderAll();
+      });
+
+      function syncSearch(val) {
+        state.search = val;
+        document.getElementById('global-search').value = val;
+        document.getElementById('mobile-search').value = val;
+        renderAll();
+      }
+      document.getElementById('global-search').addEventListener('input', e => syncSearch(e.target.value));
+      document.getElementById('mobile-search').addEventListener('input', e => syncSearch(e.target.value));
+
+      document.getElementById('fii-view-mode').addEventListener('change', e => {
+        state.fiiViewMode = e.target.value;
+        renderFiiRadarTab();
+      });
+
+      document.getElementById('fii-stance-filter').addEventListener('change', e => {
+        state.fiiStanceFilter = e.target.value;
+        renderFiiRadarTab();
+      });
+
+      document.getElementById('flow-timeframe').addEventListener('change', e => {
+        state.flowTimeframe = e.target.value;
+        renderFlowsTab();
+      });
+
+      document.getElementById('flow-segment').addEventListener('change', e => {
+        state.flowSegment = e.target.value;
+        renderFlowsTab();
+      });
+
+      document.getElementById('filter-investor-type').addEventListener('change', e => {
+        state.stockFilters.investorType = e.target.value;
+        renderStocksTab();
+      });
+      document.getElementById('filter-action').addEventListener('change', e => {
+        state.stockFilters.action = e.target.value;
+        renderStocksTab();
+      });
+      document.getElementById('filter-sector').addEventListener('change', e => {
+        state.stockFilters.sector = e.target.value;
+        renderStocksTab();
+      });
+      document.getElementById('filter-sort').addEventListener('change', e => {
+        state.stockFilters.sort = e.target.value;
+        renderStocksTab();
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        state.stockFilters = { investorType: 'all', action: 'all', sector: 'all', sort: 'amount-desc' };
+        document.getElementById('filter-investor-type').value = 'all';
+        document.getElementById('filter-action').value = 'all';
+        document.getElementById('filter-sector').value = 'all';
+        document.getElementById('filter-sort').value = 'amount-desc';
+        renderStocksTab();
+      });
+
+      document.getElementById('toggle-mobile-filters').addEventListener('click', () => {
+        const el = document.getElementById('stock-filters');
+        el.classList.toggle('hidden');
+        el.classList.toggle('grid');
+      });
+
+      document.addEventListener('click', e => {
+        const newsCatBtn = e.target.closest('.news-cat-btn');
+        if (newsCatBtn) {
+          state.newsCategory = newsCatBtn.dataset.newsCat;
+          renderNews();
+          return;
+        }
+
+        const invTypeBtn = e.target.closest('.inv-type-btn');
+        if (invTypeBtn) {
+          state.investorDirType = invTypeBtn.dataset.invType;
+          renderInvestorsTab();
+          return;
+        }
+
+        const jumpStock = e.target.closest('.jump-stock-btn');
+        if (jumpStock) {
+          syncSearch(jumpStock.dataset.jumpStock);
+          state.tab = 'stocks';
+          renderAll();
+          return;
+        }
+
+        const fiiSpot = e.target.closest('.fii-spotlight-card');
+        if (fiiSpot) {
+          state.tab = 'fii';
+          state.fiiViewMode = 'by-fii';
+          document.getElementById('fii-view-mode').value = 'by-fii';
+          renderAll();
+          return;
+        }
+
+        const newsCard = e.target.closest('.news-card');
+        if (newsCard) {
+          const n = getAllNews().find(item => item.id === newsCard.dataset.newsId);
+          if (n) {
+            const title = state.lang === 'hi' ? n.titleHi : n.titleEn;
+            const summary = state.lang === 'hi' ? n.summaryHi : n.summaryEn;
+            const why = state.lang === 'hi' ? n.whyHi : n.whyEn;
+            const linkHtml = n.url
+              ? `<div><a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--link)] hover:underline">Read Full Original Article ↗</a></div>`
+              : '';
+            openModal(
+              [n.category, n.date, n.amount],
+              title,
+              `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded bg-[var(--background)] border border-[var(--card-border)] text-xs">
+                  <div><span class="text-[var(--muted-foreground)] block">Investor / Institution</span><strong>${escapeHtml(n.investor)}</strong></div>
+                  <div><span class="text-[var(--muted-foreground)] block">Where (Sector / Focus)</span><strong>${escapeHtml(n.where)}</strong></div>
+                  <div><span class="text-[var(--muted-foreground)] block">When (Time Window)</span><strong>${escapeHtml(n.when)}</strong></div>
+                  <div><span class="text-[var(--muted-foreground)] block">Amount / Flow</span><strong>${escapeHtml(n.amount)}</strong></div>
+                </div>
+                <p class="leading-relaxed">${escapeHtml(summary)}</p>
+                <div class="p-3 rounded bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+                  <div class="text-xs font-semibold text-[var(--foreground)]">${state.lang === 'hi' ? 'क्यों पैसा लगाया / निकाला?' : 'Key Institutional Rationale'}</div>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(why)}</p>
+                </div>
+                ${linkHtml}
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="text-[var(--muted-foreground)]">Stocks Tracked:</span>
+                  ${(n.stocksMentioned || []).map(s => `<span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">${escapeHtml(s)}</span>`).join('')}
+                </div>
+              `
+            );
+          }
+          return;
+        }
+
+        const dealRow = e.target.closest('.deal-row');
+        if (dealRow) {
+          const d = stockDeals.find(item => item.id === dealRow.dataset.dealId);
+          if (d) {
+            const isBuy = d.action === 'BUY';
+            const rationale = state.lang === 'hi' ? d.rationaleHi : d.rationaleEn;
+            openModal(
+              [d.investorType, d.dealType, d.date],
+              `${d.stock} (${d.symbol}) — ${d.investor}`,
+              `
+                <div class="grid grid-cols-2 gap-3 p-3 rounded bg-[var(--background)] border border-[var(--card-border)] text-xs">
+                  <div><span class="text-[var(--muted-foreground)] block">Action</span><strong class="${isBuy ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${isBuy ? 'Inflow / Buy (पैसा लगाया)' : 'Outflow / Sell (पैसा निकाला)'}</strong></div>
+                  <div><span class="text-[var(--muted-foreground)] block">Amount</span><strong class="tabular-nums">${isBuy ? '+' : '-'}₹${d.amountCr.toLocaleString('en-IN')} Cr</strong></div>
+                  <div><span class="text-[var(--muted-foreground)] block">Volume / Shares</span><strong>${escapeHtml(d.shares)}</strong></div>
+                  <div><span class="text-[var(--muted-foreground)] block">Sector</span><strong>${escapeHtml(d.sector)}</strong></div>
+                </div>
+                <div class="p-3 rounded bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+                  <div class="text-xs font-semibold text-[var(--foreground)]">${state.lang === 'hi' ? 'निवेश का कारण' : 'Why This Move Happened'}</div>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(rationale)}</p>
+                </div>
+              `
+            );
+          }
+        }
+      });
+
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('detail-modal').addEventListener('click', e => {
+        if (e.target.id === 'detail-modal') closeModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      renderAll();
+      loadLiveNews();
+    })();
+  </script>
+</body>
+</html>
