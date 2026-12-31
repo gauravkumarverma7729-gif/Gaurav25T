@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T20:30:57.580Z",
+  "updatedAt": "2026-12-31T22:30:14.589Z",
   "source": "Gaurav25T Auto-Updater (ET Markets & Mint RSS)",
   "items": [
     {
@@ -81,8 +81,8 @@
       "investor": "ET Markets Wire",
       "action": "LIVE",
       "amount": "Live Market News",
-      "titleEn": "US Stock Market live: US stocks fall as AI concerns, rising yields and Iran tensions weigh on Wall Street",
-      "titleHi": "US Stock Market live: US stocks fall as AI concerns, rising yields and Iran tensions weigh on Wall Street",
+      "titleEn": "US Stock Market Highlights: US stocks end 2026 lower as oil surge and AI worries weigh on Wall Street",
+      "titleHi": "US Stock Market Highlights: US stocks end 2026 lower as oil surge and AI worries weigh on Wall Street",
       "summaryEn": "",
       "summaryHi": "",
       "where": "Indian Equities & Institutional Markets",
@@ -219,6 +219,42 @@
       "url": "https://economictimes.indiatimes.com/markets/stocks/news/top-fmcg-stocks-to-buy-for-2027-itc-hul-godrej-consumer-among-analysts-picks/slideshow/137189770.cms"
     },
     {
+      "id": "live-VVMgVHJlYXN1",
+      "category": "Banks",
+      "date": "01 Jan 2027, 03:32 am IST",
+      "investor": "Mint Markets Wire",
+      "action": "LIVE",
+      "amount": "Live Market News",
+      "titleEn": "US Treasury Benchmark Ends the Year at Highest Level Since 1999",
+      "titleHi": "US Treasury Benchmark Ends the Year at Highest Level Since 1999",
+      "summaryEn": "US Treasury yields jumped on the final trading day of the year as investors faced off against inflationary concerns, with the 10-year rate ending at its highest level in almost three decades.",
+      "summaryHi": "US Treasury yields jumped on the final trading day of the year as investors faced off against inflationary concerns, with the 10-year rate ending at its highest level in almost three decades.",
+      "where": "Indian Equities & Institutional Markets",
+      "when": "Fri, 01 Jan 2027 03:32:23 +0530",
+      "whyEn": "Live syndicated headline from Mint Markets.",
+      "whyHi": "Mint Markets से प्राप्त ताज़ा मार्केट न्यूज़।",
+      "stocksMentioned": [],
+      "url": "https://www.livemint.com/market/us-treasury-benchmark-ends-the-year-at-highest-level-since-1999-11798754544347.html"
+    },
+    {
+      "id": "live-Qml0Y29pbiBC",
+      "category": "FII Flows",
+      "date": "01 Jan 2027, 02:48 am IST",
+      "investor": "Mint Markets Wire",
+      "action": "LIVE",
+      "amount": "Live Market News",
+      "titleEn": "Bitcoin Briefly Tops $50,000 on Quantum Security Plan Optimism",
+      "titleHi": "Bitcoin Briefly Tops $50,000 on Quantum Security Plan Optimism",
+      "summaryEn": "Bitcoin briefly reclaimed the $50,000 price level on the final day of the year, boosted by signs that developers are edging closer to consensus on how to improve security for the original cryptocurrency.",
+      "summaryHi": "Bitcoin briefly reclaimed the $50,000 price level on the final day of the year, boosted by signs that developers are edging closer to consensus on how to improve security for the original cryptocurrency.",
+      "where": "Indian Equities & Institutional Markets",
+      "when": "Fri, 01 Jan 2027 02:48:25 +0530",
+      "whyEn": "Live syndicated headline from Mint Markets.",
+      "whyHi": "Mint Markets से प्राप्त ताज़ा मार्केट न्यूज़।",
+      "stocksMentioned": [],
+      "url": "https://www.livemint.com/market/bitcoin-briefly-tops-50-000-on-quantum-security-plan-optimism-11798751906080.html"
+    },
+    {
       "id": "live-RG9sbGFyIHBv",
       "category": "FII Flows",
       "date": "01 Jan 2027, 01:23 am IST",
@@ -235,42 +271,6 @@
       "whyHi": "Mint Markets से प्राप्त ताज़ा मार्केट न्यूज़।",
       "stocksMentioned": [],
       "url": "https://www.livemint.com/market/dollar-posts-best-year-in-a-decade-11798746827923.html"
-    },
-    {
-      "id": "live-RmVkIHJhdGUg",
-      "category": "FII Flows",
-      "date": "01 Jan 2027, 12:32 am IST",
-      "investor": "Mint Markets Wire",
-      "action": "LIVE",
-      "amount": "Live Market News",
-      "titleEn": "Fed rate hike fears drag gold towards worst annual loss since 2013",
-      "titleHi": "Fed rate hike fears drag gold towards worst annual loss since 2013",
-      "summaryEn": "GLOBAL-PRECIOUS:Fed rate hike fears drag gold towards worst annual loss since 2013",
-      "summaryHi": "GLOBAL-PRECIOUS:Fed rate hike fears drag gold towards worst annual loss since 2013",
-      "where": "Indian Equities & Institutional Markets",
-      "when": "Fri, 01 Jan 2027 00:32:02 +0530",
-      "whyEn": "Live syndicated headline from Mint Markets.",
-      "whyHi": "Mint Markets से प्राप्त ताज़ा मार्केट न्यूज़।",
-      "stocksMentioned": [],
-      "url": "https://www.livemint.com/market/fed-rate-hike-fears-drag-gold-towards-worst-annual-loss-since-2013-11798743723087.html"
-    },
-    {
-      "id": "live-UHJpdmF0ZSBD",
-      "category": "FII Flows",
-      "date": "01 Jan 2027, 12:02 am IST",
-      "investor": "Mint Markets Wire",
-      "action": "LIVE",
-      "amount": "Live Market News",
-      "titleEn": "Private Credit Finds Opportunity in AI Boom That Rattled It",
-      "titleHi": "Private Credit Finds Opportunity in AI Boom That Rattled It",
-      "summaryEn": "A historically bad year for direct lending has private credit giants leaning into one of the very things that helped fuel the downturn: artificial intelligence.",
-      "summaryHi": "A historically bad year for direct lending has private credit giants leaning into one of the very things that helped fuel the downturn: artificial intelligence.",
-      "where": "Indian Equities & Institutional Markets",
-      "when": "Fri, 01 Jan 2027 00:02:29 +0530",
-      "whyEn": "Live syndicated headline from Mint Markets.",
-      "whyHi": "Mint Markets से प्राप्त ताज़ा मार्केट न्यूज़।",
-      "stocksMentioned": [],
-      "url": "https://www.livemint.com/market/private-credit-finds-opportunity-in-ai-boom-that-rattled-it-11798741950287.html"
     }
   ]
 }
