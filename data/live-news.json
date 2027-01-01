@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T22:30:14.589Z",
+  "updatedAt": "2027-01-01T00:45:38.529Z",
   "source": "Gaurav25T Auto-Updater (ET Markets & Mint RSS)",
   "items": [
     {
@@ -219,6 +219,24 @@
       "url": "https://economictimes.indiatimes.com/markets/stocks/news/top-fmcg-stocks-to-buy-for-2027-itc-hul-godrej-consumer-among-analysts-picks/slideshow/137189770.cms"
     },
     {
+      "id": "live-U3RvY2sgcmVj",
+      "category": "FII Flows",
+      "date": "01 Jan 2027, 06:00 am IST",
+      "investor": "Mint Markets Wire",
+      "action": "LIVE",
+      "amount": "Live Market News",
+      "titleEn": "Stock recommendations for 1 January from MarketSmith India",
+      "titleHi": "Stock recommendations for 1 January from MarketSmith India",
+      "summaryEn": "MarketSmith India reveals its top stock recommendations for today, 1 January. Get expert insights into the best-performing stocks to guide your investment decisions.",
+      "summaryHi": "MarketSmith India reveals its top stock recommendations for today, 1 January. Get expert insights into the best-performing stocks to guide your investment decisions.",
+      "where": "Indian Equities & Institutional Markets",
+      "when": "Fri, 01 Jan 2027 06:00:16 +0530",
+      "whyEn": "Live syndicated headline from Mint Markets.",
+      "whyHi": "Mint Markets से प्राप्त ताज़ा मार्केट न्यूज़।",
+      "stocksMentioned": [],
+      "url": "https://www.livemint.com/market/stock-market-news/stock-recommendations-for-1-january-from-marketsmith-india-11798719603259.html"
+    },
+    {
       "id": "live-VVMgVHJlYXN1",
       "category": "Banks",
       "date": "01 Jan 2027, 03:32 am IST",
@@ -253,24 +271,6 @@
       "whyHi": "Mint Markets से प्राप्त ताज़ा मार्केट न्यूज़।",
       "stocksMentioned": [],
       "url": "https://www.livemint.com/market/bitcoin-briefly-tops-50-000-on-quantum-security-plan-optimism-11798751906080.html"
-    },
-    {
-      "id": "live-RG9sbGFyIHBv",
-      "category": "FII Flows",
-      "date": "01 Jan 2027, 01:23 am IST",
-      "investor": "Mint Markets Wire",
-      "action": "LIVE",
-      "amount": "Live Market News",
-      "titleEn": "Dollar posts best year in a decade",
-      "titleHi": "Dollar posts best year in a decade",
-      "summaryEn": "GLOBAL-FOREX/ (UPDATE 1):FOREX-Dollar posts best year in a decade",
-      "summaryHi": "GLOBAL-FOREX/ (UPDATE 1):FOREX-Dollar posts best year in a decade",
-      "where": "Indian Equities & Institutional Markets",
-      "when": "Fri, 01 Jan 2027 01:23:47 +0530",
-      "whyEn": "Live syndicated headline from Mint Markets.",
-      "whyHi": "Mint Markets से प्राप्त ताज़ा मार्केट न्यूज़।",
-      "stocksMentioned": [],
-      "url": "https://www.livemint.com/market/dollar-posts-best-year-in-a-decade-11798746827923.html"
     }
   ]
 }
